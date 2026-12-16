@@ -1,0 +1,5545 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MB LASER CREATION — Pro Yantra, Photo &amp; Name DXF Studio</title>
+  <style>
+    /* ==================== DESIGN TOKENS & LUXURY WORKSHOP PALETTE ==================== */
+    :root {
+      --bg-void: #0b0f17;
+      --bg-panel: #111827;
+      --bg-card: #182234;
+      --bg-input: #090d16;
+      --border-dim: #26354f;
+      --gold: #f5b942;
+      --gold-deep: #d97706;
+      --cut-red: #ff4757;
+      --engrave-blue: #38bdf8;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font-sans: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.4;
+      overscroll-behavior: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    /* ==================== APP SHELL ==================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* 1. STICKY HEADER */
+    .topbar {
+      height: 48px;
+      padding: 0 10px;
+      background: linear-gradient(180deg, #162033 0%, #0b0f17 100%);
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 35;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 30% 25%, #1e293b, #0b0f17);
+      border: 1.5px solid rgba(245, 185, 66, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.28);
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .view-pills {
+      display: inline-flex;
+      background: #090d16;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dim);
+      gap: 2px;
+    }
+
+    .view-pill {
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .view-pill.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b0f17;
+    }
+
+    .fit-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 185, 66, 0.65);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 400px) {
+      .brand-sub { display: none; }
+      .brand-title { font-size: 11px; }
+      .view-pill { padding: 4px 5px; font-size: 10px; }
+    }
+
+    /* 2. LIVE STATUS BAR */
+    .status-strip {
+      height: 30px;
+      padding: 0 10px;
+      background: #070b12;
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .pill-cut {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 71, 87, 0.16);
+      border: 1px solid rgba(255, 71, 87, 0.55);
+      color: #ff8a95;
+    }
+
+    .pill-eng {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+
+    .pill-mode {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.15);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+    }
+
+    .zoom-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ==================== WORKSPACE SPLIT ==================== */
+    .workspace {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .workspace { flex-direction: row; }
+    }
+
+    /* 3. VIEWPORT STAGE (.viewport-wrap) */
+    .viewport-wrap {
+      position: relative;
+      height: 41vh;
+      height: 41dvh;
+      min-height: 196px;
+      background: #060911;
+      border-bottom: 1px solid var(--border-dim);
+      flex-shrink: 0;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (min-width: 960px) {
+      .viewport-wrap {
+        flex: 0 0 57%;
+        width: 57%;
+        height: 100%;
+        border-bottom: none;
+        border-right: 1px solid var(--border-dim);
+      }
+    }
+
+    /* ONLY #mainCanvas intercepts canvas touch gestures */
+    #mainCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #mainCanvas.tool-select { cursor: pointer; }
+    #mainCanvas.tool-erase, #mainCanvas.tool-box { cursor: crosshair; }
+
+    /* Sibling Pane Tags & Floating Crop Bar at high z-index */
+    .pane-tag {
+      position: absolute;
+      top: 7px;
+      z-index: 25;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      pointer-events: none;
+      background: rgba(17, 24, 39, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pane-tag.left { left: 7px; }
+    .pane-tag.right {
+      left: calc(50% + 7px);
+      background: rgba(245, 185, 66, 0.94);
+      color: #0b0f17;
+      border-color: #ffffff;
+    }
+    .pane-tag.single {
+      left: 7px;
+      background: rgba(245, 185, 66, 0.94);
+      color: #0b0f17;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      z-index: 25;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      pointer-events: none;
+      background: rgba(17, 24, 39, 0.9);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+    }
+
+    /* Split Slider Divider */
+    .split-hit {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      margin-left: -24px;
+      z-index: 26;
+      cursor: ew-resize;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-bar {
+      width: 2.5px;
+      height: 100%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.95);
+      position: relative;
+    }
+
+    .split-thumb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b0f17;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* Interactive Crop Box & Sibling #cropBar */
+    .crop-frame {
+      position: absolute;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 9999px rgba(6, 9, 17, 0.78);
+      touch-action: none;
+      cursor: move;
+      z-index: 22;
+    }
+
+    .crop-grid-v {
+      position: absolute;
+      top: 0; bottom: 0; left: 33.33%; right: 33.33%;
+      border-left: 1px dashed rgba(255, 255, 255, 0.35);
+      border-right: 1px dashed rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .crop-grid-h {
+      position: absolute;
+      left: 0; right: 0; top: 33.33%; bottom: 33.33%;
+      border-top: 1px dashed rgba(255, 255, 255, 0.35);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .crop-handle {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      z-index: 24;
+    }
+
+    .crop-handle::after {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2.5px solid #0b0f17;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .crop-handle.grabbed::after {
+      transform: scale(1.4);
+      background: #ffffff;
+    }
+
+    .crop-handle[data-dir="nw"] { top: 0%; left: 0%; cursor: nwse-resize; }
+    .crop-handle[data-dir="n"]  { top: 0%; left: 50%; cursor: ns-resize; }
+    .crop-handle[data-dir="ne"] { top: 0%; left: 100%; cursor: nesw-resize; }
+    .crop-handle[data-dir="e"]  { top: 50%; left: 100%; cursor: ew-resize; }
+    .crop-handle[data-dir="se"] { top: 100%; left: 100%; cursor: nwse-resize; }
+    .crop-handle[data-dir="s"]  { top: 100%; left: 50%; cursor: ns-resize; }
+    .crop-handle[data-dir="sw"] { top: 100%; left: 0%; cursor: nesw-resize; }
+    .crop-handle[data-dir="w"]  { top: 50%; left: 0%; cursor: ew-resize; }
+
+    /* Sibling #cropBar at z-index: 30 so buttons ALWAYS respond on first tap */
+    #cropBar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.98);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.88);
+      white-space: nowrap;
+    }
+
+    /* Non-Blocking Progress Pill (Never freezes UI) */
+    .busy-pill {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: rgba(11, 15, 23, 0.95);
+      border: 1.5px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.88);
+      max-width: 92%;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(245, 185, 66, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==================== 4. CONTROL DECK & SMOOTH SCROLLING ==================== */
+    .control-deck {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .control-deck {
+        flex: 0 0 43%;
+        width: 43%;
+        height: 100%;
+      }
+    }
+
+    .tabs-bar {
+      height: 46px;
+      padding: 4px 5px;
+      background: #0b0f17;
+      border-bottom: 1px solid var(--border-dim);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid transparent;
+      line-height: 1.15;
+      padding: 2px;
+      position: relative;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--gold);
+      border-color: rgba(245, 185, 66, 0.6);
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      background: var(--emerald);
+      color: #04101d;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 0 4px;
+      border-radius: 999px;
+    }
+
+    /* Native Android WebView smooth scroll container */
+    .tab-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      padding: 12px 12px 76px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.gold-outline {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(245, 185, 66, 0.11) 0%, #182234 100%);
+      box-shadow: 0 4px 16px rgba(245, 185, 66, 0.15);
+    }
+
+    .card.emerald-outline {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, #182234 100%);
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .btn-gold {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b0f17;
+      font-size: 12.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(245, 185, 66, 0.25);
+    }
+
+    .btn-gold:active { transform: scale(0.98); }
+
+    .btn-cyan {
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04101d;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-emerald {
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #04101d;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-dark {
+      min-height: 38px;
+      padding: 6px 9px;
+      border-radius: var(--radius-md);
+      background: #212e45;
+      border: 1px solid #334566;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-dark.active {
+      background: rgba(245, 185, 66, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      min-height: 38px;
+      padding: 6px 9px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 71, 87, 0.16);
+      border: 1px solid rgba(255, 71, 87, 0.55);
+      color: #ff8a95;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #212e45;
+      border: 1px solid #334566;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .chip.ready {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    .num-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #0b0f17;
+      color: var(--gold);
+      border: 1px solid var(--border-dim);
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 46px;
+      text-align: center;
+    }
+
+    /* ==================== TOUCH-LOCKED SMART SLIDERS (38PX STEP BUTTONS + HORIZONTAL INTENT) ==================== */
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      touch-action: pan-y;
+    }
+
+    .slider-stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      touch-action: pan-y;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: #212e45;
+      border: 1px solid #384c70;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active {
+      background: var(--gold);
+      color: #0b0f17;
+    }
+
+    .safe-track {
+      position: relative;
+      flex: 1;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      touch-action: pan-y;
+      cursor: pointer;
+    }
+
+    .safe-track-rail {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #0b0f17;
+      border: 1px solid var(--border-dim);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .safe-track-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+      border-radius: 999px;
+    }
+
+    .safe-thumb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid #0b0f17;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      touch-action: pan-y;
+      cursor: grab;
+      z-index: 3;
+      transition: transform 0.1s ease;
+    }
+
+    .safe-thumb.grabbed {
+      transform: scale(1.24);
+      background: #ffffff;
+      border-color: var(--gold-deep);
+    }
+
+    /* Toggle Switch */
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    .toggle-switch {
+      width: 44px;
+      height: 24px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #212e45;
+      border: 1px solid #384c70;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-switch:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .toggle-switch:checked::after {
+      transform: translateX(20px);
+      background: #0b0f17;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+    .field-input, .field-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-dim);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--gold);
+    }
+
+    /* AI Report Box */
+    .ai-report-box {
+      background: #0b0f17;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ai-report-text {
+      width: 100%;
+      min-height: 110px;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    /* User Reference Gallery */
+    .empty-box {
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      background: #0b0f17;
+      border: 1.5px dashed #334566;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    @media (max-width: 400px) {
+      .ref-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .ref-card {
+      position: relative;
+      background: #0b0f17;
+      border: 2px solid var(--border-dim);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .ref-card.selected {
+      border-color: var(--gold);
+      background: rgba(245, 185, 66, 0.12);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.3);
+    }
+
+    .ref-thumb {
+      width: 100%;
+      height: 62px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .ref-del-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 71, 87, 0.94);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* File Vault Cards */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .file-item {
+      background: #0b0f17;
+      border: 1px solid #2b3a57;
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .file-item-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .file-mini-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 7px;
+      background: #ffffff;
+      object-fit: contain;
+      padding: 2px;
+      border: 1px solid var(--border-dim);
+      flex-shrink: 0;
+    }
+
+    .file-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fmt-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .fmt-tag.dxf { background: rgba(245, 185, 66, 0.22); color: var(--gold); border: 1px solid rgba(245, 185, 66, 0.55); }
+    .fmt-tag.svg { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .fmt-tag.png { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.55); }
+
+    .file-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .file-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .file-actions .btn-dark,
+    .file-actions .btn-emerald,
+    .file-actions .btn-danger {
+      min-height: 36px;
+      padding: 4px 3px;
+      font-size: 10.5px;
+    }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-box {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #0b0f17;
+      border: 1px solid var(--border-dim);
+    }
+
+    .stat-box.cut { border-color: rgba(255, 71, 87, 0.5); background: rgba(255, 71, 87, 0.1); }
+    .stat-box.eng { border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.1); }
+
+    .stat-box span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .stat-box strong {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* Modals */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 17, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 90;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .preview-modal-img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 6px;
+      border: 1px solid var(--border-dim);
+    }
+
+    .dxf-code-box {
+      width: 100%;
+      height: 128px;
+      background: #0b0f17;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #7dd3fc;
+      resize: none;
+      outline: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: #111827;
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<input type="file" id="mainPhotoInput" accept="image/*" hidden />
+<input type="file" id="userRefPhotoInput" accept="image/*" hidden />
+<input type="file" id="refBackupJsonInput" accept=".json,application/json" hidden />
+
+<div class="app-shell">
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mbGold" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="55%" stop-color="#F5B942"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+            <linearGradient id="mbBeam" x1="24" y1="2" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="7.5" r="3.4" stroke="url(#mbGold)" stroke-width="2.4"/>
+          <path d="M24 11.5L39 24L24 41.5L9 24L24 11.5Z" stroke="url(#mbGold)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M24 16L33.5 24L24 36.5L14.5 24L24 16Z" stroke="url(#mbBeam)" stroke-width="1.5"/>
+          <line x1="24" y1="2" x2="24" y2="25" stroke="url(#mbBeam)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 19L25.6 22.4L29 24L25.6 25.6L24 29L22.4 25.6L19 24L22.4 22.4L24 19Z" fill="#FEF08A"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">MB LASER CREATION</div>
+        <div class="brand-sub">Yantra • Photo • Name DXF Studio</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="view-pills" role="group" aria-label="View Mode">
+        <button type="button" class="view-pill active" data-mode="dual">दोनों साथ</button>
+        <button type="button" class="view-pill" data-mode="split">स्लाइडर</button>
+        <button type="button" class="view-pill" data-mode="output">सिर्फ आउटपुट</button>
+      </div>
+      <button type="button" id="fitBtn" class="fit-btn">Fit</button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. LIVE STATUS BAR ==================== -->
+  <div class="status-strip">
+    <div class="status-left">
+      <span id="cutCountChip" class="pill-cut">🔴 CUT: 0</span>
+      <span id="engCountChip" class="pill-eng">🔵 ENGRAVE: 0</span>
+      <span id="activeModeChip" class="pill-mode">🕉️ यंत्र मोड</span>
+    </div>
+    <span id="zoomChip" class="zoom-chip">100%</span>
+  </div>
+
+  <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
+  <div class="workspace">
+
+    <!-- ==================== 3. VIEWPORT STAGE (ONLY #mainCanvas INTERCEPTS TOUCH) ==================== -->
+    <section id="viewportWrap" class="viewport-wrap">
+      <canvas id="mainCanvas"></canvas>
+
+      <span id="tagLeft" class="pane-tag left">1. असली / रेफ़रेंस इमेज</span>
+      <span id="tagRight" class="pane-tag right">2. वेक्टर आउटपुट</span>
+      <span id="stageHint" class="stage-hint">👆 पैन / ज़ूम मोड</span>
+
+      <!-- Split Draggable Divider -->
+      <div id="splitHit" class="split-hit hidden" style="left:50%">
+        <div class="split-bar">
+          <div class="split-thumb">⇄</div>
+        </div>
+      </div>
+
+      <!-- Interactive 8-Handle Crop Box (Sibling to #cropBar) -->
+      <div id="cropFrame" class="crop-frame hidden">
+        <div class="crop-grid-v"></div>
+        <div class="crop-grid-h"></div>
+        <div class="crop-handle" data-dir="nw"></div>
+        <div class="crop-handle" data-dir="n"></div>
+        <div class="crop-handle" data-dir="ne"></div>
+        <div class="crop-handle" data-dir="e"></div>
+        <div class="crop-handle" data-dir="se"></div>
+        <div class="crop-handle" data-dir="s"></div>
+        <div class="crop-handle" data-dir="sw"></div>
+        <div class="crop-handle" data-dir="w"></div>
+      </div>
+
+      <!-- Sibling #cropBar at z-index: 30 so buttons ALWAYS respond on first tap -->
+      <div id="cropBar" class="hidden">
+        <button type="button" id="cropApplyFloat" class="btn-gold" style="min-height:32px;padding:4px 12px;font-size:11.5px">✅ क्रॉप लागू करें</button>
+        <button type="button" id="cropCancelFloat" class="btn-dark" style="min-height:32px;padding:4px 10px;font-size:11.5px">✖ रद्द</button>
+      </div>
+
+      <!-- Non-Blocking Progress Pill (Zero-Hang) -->
+      <div id="busyPill" class="busy-pill hidden">
+        <div class="spinner"></div>
+        <div id="busyLabel" style="font-weight:900;font-size:11.5px;color:var(--gold);white-space:nowrap">वेक्टर ट्रेसिंग...</div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CONTROL DECK (5 CLEAN TABS) ==================== -->
+    <aside class="control-deck">
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab1">🕉️ यंत्र &amp; फ़ोटो</button>
+        <button type="button" class="tab-btn" data-tab="tab2">✨ नेम रेफ़रेंस</button>
+        <button type="button" class="tab-btn" data-tab="tab3">🎯 ट्रेस &amp; सुधार</button>
+        <button type="button" class="tab-btn" data-tab="tab4">
+          📁 मेरी फ़ाइलें
+          <span id="filesTabBadge" class="tab-badge hidden">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab5">📐 DXF &amp; AI</button>
+      </nav>
+
+      <div id="tabScroll" class="tab-scroll">
+
+        <!-- ==================== TAB 1: 🕉️ यंत्र & फ़ोटो ==================== -->
+        <div id="tab1" class="tab-pane">
+          <div id="uploadDropCard" class="card" style="text-align:center;border:2px dashed #334566;cursor:pointer">
+            <div class="card-title">यंत्र, तंत्र, मंत्र या फ़ोटो अपलोड / पेस्ट करें</div>
+            <div class="card-sub">
+              अपलोड होते ही चुने हुए मोड से बिना हैंग हुए सब-पिक्सेल कर्व तैयार होंगे
+            </div>
+            <div class="grid-2" style="margin-top:2px">
+              <button type="button" id="pickMainPhotoBtn" class="btn-gold">📂 इमेज चुनें</button>
+              <button type="button" id="loadSampleYantraBtn" class="btn-cyan">🔯 सैंपल श्री यंत्र</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">ट्रेसिंग मोड चुनें (Zero-Hang Precision Modes)</div>
+            <div class="grid-2">
+              <button type="button" class="btn-dark trace-mode-btn active" data-tmode="yantra">🕉️ यंत्र / मंत्र मोड</button>
+              <button type="button" class="btn-dark trace-mode-btn" data-tmode="photo">👤 फ़ोटो / चेहरा मोड</button>
+              <button type="button" class="btn-dark trace-mode-btn" data-tmode="logo">💎 लोगो / कड़ा मोड</button>
+              <button type="button" class="btn-dark trace-mode-btn" data-tmode="auto">⚡ स्मार्ट ऑटो मोड</button>
+            </div>
+            <div id="modeDescText" class="card-sub">
+              1350px स्मार्ट HD + 2x सब-पिक्सेल कोना-सुरक्षा: संस्कृत मात्राएं, शिरोरेखा और अनुस्वार (ं) बिल्कुल पैने रहेंगे।
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✂️ क्रॉप और इमेज एडजस्टमेंट</div>
+            <div class="grid-2">
+              <button type="button" id="cropToggleBtn" class="btn-dark">✂️ क्रॉप बॉक्स</button>
+              <button type="button" id="cropResetBtn" class="btn-dark">↩️ क्रॉप रीसेट</button>
+              <button type="button" id="rotate90Btn" class="btn-dark">🔄 90° घुमाएं</button>
+              <button type="button" id="mirrorFlipBtn" class="btn-dark">🪞 मिरर</button>
+            </div>
+            <label class="toggle-line" style="padding-top:6px;border-top:1px solid var(--border-dim)">
+              <div>
+                <div class="card-title">⬜ Auto-Trim मार्जिन</div>
+                <div class="card-sub">चारों तरफ़ का खाली सफ़ेद बॉर्डर अपने आप काटें</div>
+              </div>
+              <input type="checkbox" id="autoTrimCheck" class="toggle-switch" />
+            </label>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-title">🔍 AI से यंत्र / मंत्र पढ़ें और जांचें</div>
+              <div class="card-sub">संस्कृत/हिंदी मंत्र, अक्षर, मात्राएं और यंत्र अंक लाइन-दर-लाइन जांचें</div>
+            </div>
+
+            <button type="button" id="aiInspectYantraBtn" class="btn-gold" style="width:100%">
+              🔍 AI से यंत्र / मंत्र पढ़ें और जांचें
+            </button>
+
+            <div id="aiReportBox" class="ai-report-box hidden">
+              <div class="flex-between">
+                <span style="font-size:11px;font-weight:900;color:var(--engrave-blue)">📋 AI यंत्र एवं मंत्र जांच रिपोर्ट</span>
+                <button type="button" id="copyReportBtn" class="btn-dark" style="min-height:28px;padding:2px 8px;font-size:10.5px">📋 कॉपी करें</button>
+              </div>
+              <textarea id="aiReportText" class="ai-report-text" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: ✨ नेम रेफ़रेंस (STARTS 100% EMPTY, STORED IN INDEXEDDB) ==================== -->
+        <div id="tab2" class="tab-pane hidden">
+          <div class="card">
+            <div class="card-title">📁 मेरी रेफ़रेंस डिज़ाइन लाइब्रेरी</div>
+            <div class="card-sub">
+              अपनी मास्टर पेंडेंट डिज़ाइन की फ़ोटो नाम देकर सेव करें
+            </div>
+
+            <div>
+              <label class="card-sub" for="refTitleInput" style="display:block;margin-bottom:4px">डिज़ाइन का नाम / लेबल</label>
+              <input type="text" id="refTitleInput" class="field-input" placeholder="जैसे: कुंडा रिबन हार्ट पैटर्न..." maxlength="30" />
+            </div>
+
+            <button type="button" id="uploadSaveRefBtn" class="btn-gold" style="width:100%">
+              + रेफ़रेंस फ़ोटो चुनें और सेव करें
+            </button>
+
+            <div class="grid-2">
+              <button type="button" id="exportRefBackupBtn" class="btn-dark" style="min-height:36px;font-size:11px">💾 बैकअप</button>
+              <button type="button" id="importRefBackupBtn" class="btn-dark" style="min-height:36px;font-size:11px">📂 लोड</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between">
+              <div class="card-title">सेव की गई रेफ़रेंस डिज़ाइन</div>
+              <span id="refCountChip" class="chip">0 सेव</span>
+            </div>
+
+            <div id="emptyRefState" class="empty-box">
+              अभी कोई रेफ़रेंस डिज़ाइन सेव नहीं है। ऊपर से अपनी डिज़ाइन अपलोड करें।
+            </div>
+
+            <div id="userRefGrid" class="ref-grid hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">✨ चुनी हुई रेफ़रेंस से नया नाम बनाएं</div>
+            <div id="selectedRefLabel" class="card-sub" style="color:var(--gold);font-weight:800">
+              कोई रेफ़रेंस डिज़ाइन चुनी नहीं गई है
+            </div>
+
+            <div>
+              <label class="card-sub" for="customerNameInput" style="display:block;margin-bottom:4px">
+                नया ग्राहक नाम लिखें (जैसे: Sharad, Suraj, Taniya)
+              </label>
+              <input type="text" id="customerNameInput" class="field-input" placeholder="नया नाम लिखें..." maxlength="24" />
+            </div>
+
+            <div>
+              <label class="card-sub" for="nameStyleNoteInput" style="display:block;margin-bottom:4px">
+                अतिरिक्त निर्देश (Optional)
+              </label>
+              <input type="text" id="nameStyleNoteInput" class="field-input" placeholder="जैसे: अक्षर मोटे और जुड़े हुए रखें..." style="font-size:12px" />
+            </div>
+
+            <button type="button" id="genNameFromRefBtn" class="btn-gold" style="width:100%">
+              ✨ इसी डिज़ाइन व पैटर्न में नया नाम बनाएं
+            </button>
+
+            <button type="button" id="saveCurrentToRefBtn" class="btn-dark" style="width:100%;border-color:rgba(56,189,248,0.45);color:#7dd3fc">
+              💾 नए आउटपुट को रेफ़रेंस में सेव करें
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: 🎯 ट्रेस & सुधार ==================== -->
+        <div id="tab3" class="tab-pane hidden">
+          <div class="card">
+            <div class="flex-between">
+              <div class="card-title">आउटपुट सुधार टूल्स (Canvas Tools)</div>
+              <div style="display:flex;gap:5px">
+                <button type="button" id="undoBtn" class="btn-dark" style="min-height:30px;padding:3px 9px;font-size:11px" disabled>↩️ Undo</button>
+                <button type="button" id="redoBtn" class="btn-dark" style="min-height:30px;padding:3px 9px;font-size:11px" disabled>↪️ Redo</button>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <button type="button" class="btn-dark out-tool-btn active" data-tool="pan">👆 पैन/टॉगल</button>
+              <button type="button" class="btn-dark out-tool-btn" data-tool="select">🎯 कर्व चुनें</button>
+              <button type="button" class="btn-dark out-tool-btn" data-tool="erase">🧹 इरेज़र</button>
+              <button type="button" class="btn-dark out-tool-btn" data-tool="box">⬜ बॉक्स डिलीट</button>
+            </div>
+
+            <div id="eraserControls" class="slider-control hidden" style="padding-top:4px;border-top:1px solid var(--border-dim)">
+              <div class="flex-between">
+                <span class="card-sub">🧹 इरेज़र ब्रश साइज़</span>
+                <span id="eraserRadiusVal" class="num-pill">18 px</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="eraser" data-step="-2">−</button>
+                <div class="safe-track" id="track-eraser">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-eraser"></div></div>
+                  <div class="safe-thumb" id="thumb-eraser"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="eraser" data-step="2">+</button>
+              </div>
+            </div>
+
+            <div id="curveSelectNav" class="hidden" style="padding-top:4px;border-top:1px solid var(--border-dim)">
+              <div class="flex-between">
+                <span class="card-sub">कर्व पर टैप करें या बटन से चुनें:</span>
+                <div style="display:flex;gap:6px">
+                  <button type="button" id="prevCurveBtn" class="btn-dark" style="min-height:34px;padding:4px 10px;font-size:11px">◀ पिछला</button>
+                  <button type="button" id="nextCurveBtn" class="btn-dark" style="min-height:34px;padding:4px 10px;font-size:11px">अगला ▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ISOLATED SELECTED CURVE EDITOR -->
+          <div id="isolatedCurveCard" class="card gold-outline hidden">
+            <div class="flex-between">
+              <div>
+                <div class="card-title" style="color:var(--gold)">🎯 चुना हुआ कर्व सुधारें (बाकी डिज़ाइन सुरक्षित)</div>
+                <div id="selCurveInfo" class="card-sub">सफ़ेद नोड्स खींचें या नीचे से सुधारें</div>
+              </div>
+              <button type="button" id="clearSelCurveBtn" class="btn-dark" style="min-height:32px;padding:4px 10px;font-size:11px">✖</button>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" id="smoothOneCurveBtn" class="btn-dark">✨ इस कर्व को स्मूथ करें</button>
+              <button type="button" id="sharpenOneCurveBtn" class="btn-dark">📐 कोने तीखे/सीधे करें</button>
+            </div>
+
+            <div style="padding:8px;border-radius:10px;background:#0b0f17;border:1px solid var(--border-dim);display:flex;flex-direction:column;gap:6px">
+              <div class="slider-control">
+                <div class="flex-between">
+                  <span class="card-sub" style="color:#f8fafc;font-weight:800">🔍 सिर्फ़ इस हिस्से का थ्रेशोल्ड (0–220)</span>
+                  <span id="localThreshVal" class="num-pill">155</span>
+                </div>
+                <div class="slider-stepper-row">
+                  <button type="button" class="step-btn" data-step-target="localThresh" data-step="-2">−</button>
+                  <div class="safe-track" id="track-localThresh">
+                    <div class="safe-track-rail"><div class="safe-track-fill" id="fill-localThresh"></div></div>
+                    <div class="safe-thumb" id="thumb-localThresh"></div>
+                  </div>
+                  <button type="button" class="step-btn" data-step-target="localThresh" data-step="2">+</button>
+                </div>
+              </div>
+              <button type="button" id="retraceLocalBoxBtn" class="btn-gold" style="min-height:38px;font-size:12px">
+                🔍 सिर्फ़ इसी हिस्से को री-ट्रेस करें
+              </button>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" id="toggleOneRoleBtn" class="btn-cyan">🔴/🔵 लेयर बदलें</button>
+              <button type="button" id="deleteOneCurveBtn" class="btn-danger">🗑️ यह कर्व हटाएं</button>
+            </div>
+          </div>
+
+          <!-- TOUCH-LOCKED GLOBAL TRACING SLIDERS -->
+          <div class="card">
+            <div class="flex-between">
+              <div class="card-title">ट्रेसिंग सेटिंग्स (Touch-Locked Sliders)</div>
+              <button type="button" id="autoResetSlidersBtn" class="btn-gold" style="min-height:32px;padding:4px 11px;font-size:11px">✨ Auto</button>
+            </div>
+
+            <!-- 1. Main Threshold 0 to 220 -->
+            <div class="slider-control">
+              <div class="flex-between">
+                <span class="card-sub">मुख्य थ्रेशोल्ड (0 – 220)</span>
+                <span id="threshVal" class="num-pill">155</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="thresh" data-step="-2">−</button>
+                <div class="safe-track" id="track-thresh">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-thresh"></div></div>
+                  <div class="safe-thumb" id="thumb-thresh"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="thresh" data-step="2">+</button>
+              </div>
+            </div>
+
+            <!-- 2. Local Contrast 0 to 100% -->
+            <div class="slider-control">
+              <div class="flex-between">
+                <span class="card-sub">बारीक अक्षर / लोकल कंट्रास्ट (0 – 100%)</span>
+                <span id="contrastVal" class="num-pill">75%</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="contrast" data-step="-5">−</button>
+                <div class="safe-track" id="track-contrast">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-contrast"></div></div>
+                  <div class="safe-thumb" id="thumb-contrast"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="contrast" data-step="5">+</button>
+              </div>
+            </div>
+
+            <!-- 3. Corner Sharpness Lock 0 to 100% -->
+            <div class="slider-control">
+              <div class="flex-between">
+                <span class="card-sub">कोना सटीकता / Yantra Sharp Lock (0 – 100%)</span>
+                <span id="cornerVal" class="num-pill">85%</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="corner" data-step="-5">−</button>
+                <div class="safe-track" id="track-corner">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-corner"></div></div>
+                  <div class="safe-thumb" id="thumb-corner"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="corner" data-step="5">+</button>
+              </div>
+            </div>
+
+            <!-- 4. Curve Smoothness 0 to 4 -->
+            <div class="slider-control">
+              <div class="flex-between">
+                <span class="card-sub">कर्व स्मूथनेस (0 – 4)</span>
+                <span id="smoothVal" class="num-pill">1</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="smooth" data-step="-1">−</button>
+                <div class="safe-track" id="track-smooth">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-smooth"></div></div>
+                  <div class="safe-thumb" id="thumb-smooth"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="smooth" data-step="1">+</button>
+              </div>
+            </div>
+
+            <!-- 5. Dust Filter 0 to 15 px -->
+            <div class="slider-control">
+              <div class="flex-between">
+                <span class="card-sub">धूल फ़िल्टर / मात्रा सेफ़ (0 – 15 px)</span>
+                <span id="dustVal" class="num-pill">2 px</span>
+              </div>
+              <div class="slider-stepper-row">
+                <button type="button" class="step-btn" data-step-target="dust" data-step="-1">−</button>
+                <div class="safe-track" id="track-dust">
+                  <div class="safe-track-rail"><div class="safe-track-fill" id="fill-dust"></div></div>
+                  <div class="safe-thumb" id="thumb-dust"></div>
+                </div>
+                <button type="button" class="step-btn" data-step-target="dust" data-step="1">+</button>
+              </div>
+            </div>
+
+            <label class="toggle-line" style="padding-top:6px;border-top:1px solid var(--border-dim)">
+              <div>
+                <div class="card-title">रंग उलटें (Invert B/W)</div>
+                <div class="card-sub">काले बैकग्राउंड पर सफ़ेद रेखाओं वाली इमेज के लिए</div>
+              </div>
+              <input type="checkbox" id="invertCheck" class="toggle-switch" />
+            </label>
+
+            <label class="toggle-line">
+              <div>
+                <div class="card-title">ऑटो CUT / ENGRAVE अलग करें</div>
+                <div class="card-sub">बाहरी बॉर्डर लाल (CUT) और अंदरूनी अक्षर नीले (ENGRAVE)</div>
+              </div>
+              <input type="checkbox" id="autoSplitLayerCheck" class="toggle-switch" checked />
+            </label>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: 📁 मेरी फ़ाइलें (INDEXEDDB FILE VAULT + FOLDER PICKER + WHATSAPP) ==================== -->
+        <div id="tab4" class="tab-pane hidden">
+          <div class="card emerald-outline">
+            <div class="flex-between">
+              <div>
+                <div class="card-title" style="color:#6ee7b7">📁 In-App File Vault (MB_Laser_Studio_DB)</div>
+                <div class="card-sub" style="color:#e2e8f0">
+                  हर DXF, SVG और PNG फ़ाइल यहाँ सेव रहती है—सीधे WhatsApp भेजें या कोड कॉपी करें
+                </div>
+              </div>
+              <button type="button" id="clearHistoryBtn" class="btn-danger" style="min-height:32px;padding:4px 9px;font-size:11px">
+                🗑️ सब साफ़
+              </button>
+            </div>
+            <button type="button" id="pickFolderSaveBtn" class="btn-gold" style="width:100%;min-height:38px;font-size:12px">
+              📁 फ़ोल्डर चुनकर सेव करें (Save DXF to Folder)
+            </button>
+          </div>
+
+          <div class="card">
+            <div id="emptyHistoryState" class="empty-box">
+              अभी कोई फ़ाइल सेव नहीं है। टैब 5 (📐 DXF &amp; AI) से DXF, SVG या PNG सेव करते ही यहाँ दिखेगी।
+            </div>
+            <div id="savedFilesList" class="file-list hidden"></div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: 📐 DXF & AI (EXPORT & CENTRALIZED AI API SETUP) ==================== -->
+        <div id="tab5" class="tab-pane hidden">
+          <div class="card">
+            <div class="flex-between">
+              <div class="card-title">EZCAD 2 / CorelDRAW एक्सपोर्ट</div>
+              <button type="button" id="ratioLockBtn" class="chip ready">🔗 अनुपात लॉक</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="card-sub" for="mmWidthInput" style="display:block;margin-bottom:4px">Width (mm)</label>
+                <input type="number" id="mmWidthInput" class="field-input" value="45" min="1" max="2000" step="0.5" style="font-family:var(--font-mono)" />
+              </div>
+              <div>
+                <label class="card-sub" for="mmHeightInput" style="display:block;margin-bottom:4px">Height (mm)</label>
+                <input type="number" id="mmHeightInput" class="field-input" value="45" min="1" max="2000" step="0.5" style="font-family:var(--font-mono)" />
+              </div>
+            </div>
+
+            <label class="toggle-line">
+              <div>
+                <div class="card-title">Mirror for Back Engraving</div>
+                <div class="card-sub">पीछे की तरफ़ से लेजर एनग्रेविंग करने के लिए उल्टा एक्सपोर्ट</div>
+              </div>
+              <input type="checkbox" id="mirrorExportCheck" class="toggle-switch" />
+            </label>
+
+            <div class="stat-pair">
+              <div class="stat-box cut">
+                <span>🔴 CUT Layer (Color 1)</span>
+                <strong id="expCutStat">0 कर्व</strong>
+              </div>
+              <div class="stat-box eng">
+                <span>🔵 ENGRAVE Layer (Color 5)</span>
+                <strong id="expEngStat">0 कर्व</strong>
+              </div>
+            </div>
+
+            <button type="button" id="dlDxfBtn" class="btn-gold" style="width:100%">
+              📐 DXF सेव करें (AutoCAD R12 AC1009)
+            </button>
+
+            <div class="grid-2">
+              <button type="button" id="dlSvgBtn" class="btn-cyan">✒️ SVG सेव करें</button>
+              <button type="button" id="dlPngBtn" class="btn-dark">🖼️ Ultra-HD PNG</button>
+            </div>
+
+            <button type="button" id="directWhatsappExportBtn" class="btn-emerald" style="width:100%">
+              💬 WhatsApp पर भेजें (Dual WhatsApp)
+            </button>
+          </div>
+
+          <!-- Centralized AI API Setup (ONLY IN TAB 5) -->
+          <div class="card">
+            <div class="flex-between">
+              <div class="card-title">🤖 AI API सेटिंग्स (केंद्रीय सेटअप)</div>
+              <span id="aiStatusChip" class="chip">API सेट नहीं</span>
+            </div>
+            <div class="card-sub">
+              यंत्र/मंत्र जांचने और नेम रेफ़रेंस से नए नाम बनाने के लिए अपनी API Key यहाँ सेव करें:
+            </div>
+
+            <div>
+              <label class="card-sub" for="aiProviderSelect" style="display:block;margin-bottom:4px">AI प्रोवाइडर चुनें</label>
+              <select id="aiProviderSelect" class="field-select">
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI / Compatible</option>
+                <option value="together">Together AI</option>
+                <option value="custom">Custom Endpoint URL</option>
+              </select>
+            </div>
+
+            <div id="customEndpointGroup" class="hidden">
+              <label class="card-sub" for="aiEndpointInput" style="display:block;margin-bottom:4px">Custom Endpoint URL</label>
+              <input type="text" id="aiEndpointInput" class="field-input" placeholder="https://api.example.com/v1/..." style="font-family:var(--font-mono);font-size:11.5px" />
+            </div>
+
+            <div>
+              <label class="card-sub" for="aiKeyInput" style="display:block;margin-bottom:4px">API Key</label>
+              <div style="display:flex;gap:6px">
+                <input type="password" id="aiKeyInput" class="field-input" placeholder="यहाँ अपनी API Key पेस्ट करें..." style="font-family:var(--font-mono);font-size:12px" />
+                <button type="button" id="toggleKeyVisBtn" class="btn-dark" style="padding:0 11px">👁️</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" id="saveAiCfgBtn" class="btn-gold">💾 सेव करें</button>
+              <button type="button" id="clearAiCfgBtn" class="btn-danger">🗑️ क्लियर करें</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ==================== IN-APP FILE PREVIEW & FULL DXF CODE INSPECTOR MODAL ==================== -->
+<div id="fileInspectModal" class="modal-mask hidden">
+  <div class="modal-box">
+    <div class="flex-between">
+      <div id="inspectModalTitle" class="card-title" style="color:var(--gold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+        फ़ाइल प्रीव्यू एवं DXF कोड
+      </div>
+      <button type="button" id="closeInspectModalBtn" class="btn-dark" style="min-height:32px;padding:3px 10px">✕</button>
+    </div>
+
+    <div id="inspectModalMeta" class="card-sub"></div>
+
+    <img id="inspectPreviewImg" src="" alt="Preview" class="preview-modal-img" />
+
+    <div id="inspectCodeWrap">
+      <div class="flex-between" style="margin-bottom:5px">
+        <span style="font-size:11px;font-weight:800;color:var(--engrave-blue)">AutoCAD R12 (AC1009) DXF / SVG कोड:</span>
+        <button type="button" id="copyInspectCodeBtn" class="btn-gold" style="min-height:30px;padding:3px 10px;font-size:11px">📋 पूरा DXF कोड कॉपी करें</button>
+      </div>
+      <textarea id="inspectCodeArea" class="dxf-code-box" readonly></textarea>
+    </div>
+
+    <div class="grid-2">
+      <button type="button" id="modalWhatsappBtn" class="btn-emerald">💬 WhatsApp</button>
+      <button type="button" id="modalRedownloadBtn" class="btn-dark">⬇️ सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Ready</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_AI = 'mb_laser_ai_cfg_pro_v4';
+  const IDB_NAME = 'MB_Laser_Studio_DB';
+  const IDB_STORE_FILES = 'files_vault';
+  const IDB_STORE_REFS = 'user_references';
+
+  const PROVIDER_DEFAULTS = {
+    gemini: {
+      visionUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      imageUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',
+      model: 'gemini-2.5-flash-image'
+    },
+    openai: {
+      visionUrl: 'https://api.openai.com/v1/chat/completions',
+      imageUrl: 'https://api.openai.com/v1/images/edits',
+      model: 'gpt-image-1'
+    },
+    together: {
+      visionUrl: 'https://api.together.xyz/v1/chat/completions',
+      imageUrl: 'https://api.together.xyz/v1/images/generations',
+      model: 'black-forest-labs/FLUX.1-kontext-pro'
+    },
+    custom: {
+      visionUrl: '',
+      imageUrl: '',
+      model: 'custom-model'
+    }
+  };
+
+  // ==================== MASTER APPLICATION STATE ====================
+  const state = {
+    fileName: 'shri-yantra',
+    rawCanvas: null,
+    activeCanvas: null,
+
+    // Offscreen cached bitmaps capped at 1400px for 120fps touch pan & pinch-zoom
+    origCache: document.createElement('canvas'),
+    vecCache: document.createElement('canvas'),
+    dirtyStage: true,
+
+    // Crop & Auto-Trim
+    cropOpen: false,
+    cropRect: { x: 0.06, y: 0.06, w: 0.88, h: 0.88 },
+    appliedCrop: null,
+    autoTrim: false,
+
+    // Working HD Buffers
+    workW: 0,
+    workH: 0,
+    grayBuf: null,
+    integralBuf: null,
+
+    // Vector Contours
+    contours: [],
+    nextId: 1,
+    cutCount: 0,
+    engCount: 0,
+
+    // 30-Step Undo/Redo Stack
+    history: [],
+    historyIdx: -1,
+
+    // Async Job Token to cancel stale tracing passes cleanly
+    jobToken: 0,
+
+    // Tracing Mode & Touch-Locked Parameters
+    traceMode: 'yantra', // 'yantra' | 'photo' | 'logo' | 'auto'
+    threshold: 155,      // 0 to 220
+    localContrast: 75,   // 0 to 100
+    cornerLock: 85,      // 0 to 100
+    smoothPasses: 1,     // 0 to 4
+    dustFilter: 2,       // 0 to 15
+    invert: false,
+    autoSplitLayer: true,
+
+    // Output Correction Tools
+    tool: 'pan',         // 'pan' | 'select' | 'erase' | 'box'
+    selectedId: null,
+    draggingNode: null,
+    eraserRadius: 18,
+    localThresh: 155,
+    markedDeleteIds: new Set(),
+    cursorWorkPt: null,
+    boxSelection: null,
+
+    // User Reference Gallery (Starts 100% Empty, persisted in IndexedDB)
+    userRefs: [],
+    selectedRefId: null,
+
+    // File Vault State (Persisted in IndexedDB)
+    savedFiles: [],
+    inspectingFileId: null,
+
+    // Centralized AI Setup (Only in Tab 5)
+    ai: {
+      provider: 'gemini',
+      endpoint: '',
+      apiKey: ''
+    },
+
+    // Export Dimensions & Settings
+    mmW: 45,
+    mmH: 45,
+    ratioLocked: true,
+    mirrorExport: false,
+
+    // Normalized Camera (scale = 1.0 equals 100% Fit-to-Pane)
+    viewMode: 'dual',
+    fitScale: 1,
+    fitTx: 0,
+    fitTy: 0,
+    scale: 1.0,
+    panX: 0,
+    panY: 0,
+    velX: 0,
+    velY: 0,
+    splitRatio: 0.5,
+
+    tweening: false,
+    tweenStart: 0,
+    tweenDur: 200,
+    tweenFrom: { scale: 1, panX: 0, panY: 0 },
+    tweenTo: { scale: 1, panX: 0, panY: 0 }
+  };
+
+  // ==================== DOM REFERENCES ====================
+  const $ = (id) => document.getElementById(id);
+  const dom = {
+    mainPhotoInput: $('mainPhotoInput'),
+    userRefPhotoInput: $('userRefPhotoInput'),
+    refBackupJsonInput: $('refBackupJsonInput'),
+
+    fitBtn: $('fitBtn'),
+    cutCountChip: $('cutCountChip'),
+    engCountChip: $('engCountChip'),
+    activeModeChip: $('activeModeChip'),
+    zoomChip: $('zoomChip'),
+
+    viewportWrap: $('viewportWrap'),
+    mainCanvas: $('mainCanvas'),
+    tagLeft: $('tagLeft'),
+    tagRight: $('tagRight'),
+    stageHint: $('stageHint'),
+    splitHit: $('splitHit'),
+
+    cropFrame: $('cropFrame'),
+    cropBar: $('cropBar'),
+    cropApplyFloat: $('cropApplyFloat'),
+    cropCancelFloat: $('cropCancelFloat'),
+
+    busyPill: $('busyPill'),
+    busyLabel: $('busyLabel'),
+
+    tabScroll: $('tabScroll'),
+    filesTabBadge: $('filesTabBadge'),
+
+    // Tab 1
+    uploadDropCard: $('uploadDropCard'),
+    pickMainPhotoBtn: $('pickMainPhotoBtn'),
+    loadSampleYantraBtn: $('loadSampleYantraBtn'),
+    modeDescText: $('modeDescText'),
+    cropToggleBtn: $('cropToggleBtn'),
+    cropResetBtn: $('cropResetBtn'),
+    rotate90Btn: $('rotate90Btn'),
+    mirrorFlipBtn: $('mirrorFlipBtn'),
+    autoTrimCheck: $('autoTrimCheck'),
+    aiInspectYantraBtn: $('aiInspectYantraBtn'),
+    aiReportBox: $('aiReportBox'),
+    aiReportText: $('aiReportText'),
+    copyReportBtn: $('copyReportBtn'),
+
+    // Tab 2
+    refTitleInput: $('refTitleInput'),
+    uploadSaveRefBtn: $('uploadSaveRefBtn'),
+    exportRefBackupBtn: $('exportRefBackupBtn'),
+    importRefBackupBtn: $('importRefBackupBtn'),
+    refCountChip: $('refCountChip'),
+    emptyRefState: $('emptyRefState'),
+    userRefGrid: $('userRefGrid'),
+    selectedRefLabel: $('selectedRefLabel'),
+    customerNameInput: $('customerNameInput'),
+    nameStyleNoteInput: $('nameStyleNoteInput'),
+    genNameFromRefBtn: $('genNameFromRefBtn'),
+    saveCurrentToRefBtn: $('saveCurrentToRefBtn'),
+
+    // Tab 3
+    undoBtn: $('undoBtn'),
+    redoBtn: $('redoBtn'),
+    eraserControls: $('eraserControls'),
+    eraserRadiusVal: $('eraserRadiusVal'),
+    curveSelectNav: $('curveSelectNav'),
+    prevCurveBtn: $('prevCurveBtn'),
+    nextCurveBtn: $('nextCurveBtn'),
+
+    isolatedCurveCard: $('isolatedCurveCard'),
+    selCurveInfo: $('selCurveInfo'),
+    clearSelCurveBtn: $('clearSelCurveBtn'),
+    smoothOneCurveBtn: $('smoothOneCurveBtn'),
+    sharpenOneCurveBtn: $('sharpenOneCurveBtn'),
+    localThreshVal: $('localThreshVal'),
+    retraceLocalBoxBtn: $('retraceLocalBoxBtn'),
+    toggleOneRoleBtn: $('toggleOneRoleBtn'),
+    deleteOneCurveBtn: $('deleteOneCurveBtn'),
+
+    autoResetSlidersBtn: $('autoResetSlidersBtn'),
+    threshVal: $('threshVal'),
+    contrastVal: $('contrastVal'),
+    cornerVal: $('cornerVal'),
+    smoothVal: $('smoothVal'),
+    dustVal: $('dustVal'),
+    invertCheck: $('invertCheck'),
+    autoSplitLayerCheck: $('autoSplitLayerCheck'),
+
+    // Tab 4 (In-App File Vault)
+    clearHistoryBtn: $('clearHistoryBtn'),
+    pickFolderSaveBtn: $('pickFolderSaveBtn'),
+    emptyHistoryState: $('emptyHistoryState'),
+    savedFilesList: $('savedFilesList'),
+
+    // Tab 5 (DXF & AI)
+    ratioLockBtn: $('ratioLockBtn'),
+    mmWidthInput: $('mmWidthInput'),
+    mmHeightInput: $('mmHeightInput'),
+    mirrorExportCheck: $('mirrorExportCheck'),
+    expCutStat: $('expCutStat'),
+    expEngStat: $('expEngStat'),
+    dlDxfBtn: $('dlDxfBtn'),
+    dlSvgBtn: $('dlSvgBtn'),
+    dlPngBtn: $('dlPngBtn'),
+    directWhatsappExportBtn: $('directWhatsappExportBtn'),
+
+    aiStatusChip: $('aiStatusChip'),
+    aiProviderSelect: $('aiProviderSelect'),
+    customEndpointGroup: $('customEndpointGroup'),
+    aiEndpointInput: $('aiEndpointInput'),
+    aiKeyInput: $('aiKeyInput'),
+    toggleKeyVisBtn: $('toggleKeyVisBtn'),
+    saveAiCfgBtn: $('saveAiCfgBtn'),
+    clearAiCfgBtn: $('clearAiCfgBtn'),
+
+    // File Preview & DXF Code Inspector Modal
+    fileInspectModal: $('fileInspectModal'),
+    inspectModalTitle: $('inspectModalTitle'),
+    closeInspectModalBtn: $('closeInspectModalBtn'),
+    inspectModalMeta: $('inspectModalMeta'),
+    inspectPreviewImg: $('inspectPreviewImg'),
+    inspectCodeWrap: $('inspectCodeWrap'),
+    copyInspectCodeBtn: $('copyInspectCodeBtn'),
+    inspectCodeArea: $('inspectCodeArea'),
+    modalWhatsappBtn: $('modalWhatsappBtn'),
+    modalRedownloadBtn: $('modalRedownloadBtn'),
+
+    toast: $('toast')
+  };
+
+  const ctx2d = dom.mainCanvas.getContext('2d', { alpha: false });
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Cooperative frame yield helper so WebView UI thread NEVER hangs
+  const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+
+  let toastTimer = null;
+  function toast(msg) {
+    dom.toast.textContent = msg;
+    dom.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+  }
+
+  function showProgressPill(flag, label) {
+    if (flag) {
+      dom.busyLabel.textContent = label || 'वेक्टर ट्रेसिंग...';
+      dom.busyPill.classList.remove('hidden');
+    } else {
+      dom.busyPill.classList.add('hidden');
+    }
+  }
+
+  function invalidateStage() {
+    state.dirtyStage = true;
+  }
+
+  // ==================== TABS & VIEW MODE ====================
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+    });
+    document.querySelectorAll('.tab-pane').forEach((p) => {
+      p.classList.toggle('hidden', p.id !== tabId);
+    });
+    dom.tabScroll.scrollTop = 0;
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  document.querySelectorAll('.view-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.cropOpen) setCropOpen(false);
+      document.querySelectorAll('.view-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.viewMode = btn.getAttribute('data-mode');
+      updateStageTags();
+      resizeStage();
+      resetCameraToFit(false);
+    });
+  });
+
+  function updateStageTags() {
+    dom.splitHit.classList.add('hidden');
+    dom.tagLeft.style.display = 'none';
+    dom.tagRight.style.display = 'none';
+    dom.tagRight.className = 'pane-tag right';
+
+    if (state.viewMode === 'dual') {
+      dom.tagLeft.style.display = 'block';
+      dom.tagLeft.textContent = '1. असली / रेफ़रेंस इमेज';
+      dom.tagRight.style.display = 'block';
+      dom.tagRight.textContent = '2. वेक्टर आउटपुट';
+    } else if (state.viewMode === 'split') {
+      dom.tagLeft.style.display = 'block';
+      dom.tagLeft.textContent = 'असली ⇄ वेक्टर';
+      dom.splitHit.classList.remove('hidden');
+      dom.splitHit.style.left = `${state.splitRatio * 100}%`;
+    } else {
+      dom.tagRight.style.display = 'block';
+      dom.tagRight.className = 'pane-tag single';
+      dom.tagRight.textContent = 'वेक्टर आउटपुट (DXF)';
+    }
+  }
+
+  // ==================== INDEXEDDB STORAGE (MB_Laser_Studio_DB: FILES & REFERENCES) ====================
+  let studioDb = null;
+
+  function openStudioDB() {
+    return new Promise((resolve) => {
+      if (studioDb) { resolve(studioDb); return; }
+      if (!window.indexedDB) { resolve(null); return; }
+      try {
+        const req = indexedDB.open(IDB_NAME, 2);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE_FILES)) {
+            db.createObjectStore(IDB_STORE_FILES, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(IDB_STORE_REFS)) {
+            db.createObjectStore(IDB_STORE_REFS, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          studioDb = e.target.result;
+          resolve(studioDb);
+        };
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbGetAll(storeName) {
+    const db = await openStudioDB();
+    if (!db) return [];
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      } catch (e) {
+        resolve([]);
+      }
+    });
+  }
+
+  async function idbPut(storeName, item) {
+    const db = await openStudioDB();
+    if (!db) return;
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put(item);
+    } catch (e) { /* ignore */ }
+  }
+
+  async function idbDelete(storeName, id) {
+    const db = await openStudioDB();
+    if (!db) return;
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).delete(id);
+    } catch (e) { /* ignore */ }
+  }
+
+  async function idbClear(storeName) {
+    const db = await openStudioDB();
+    if (!db) return;
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).clear();
+    } catch (e) { /* ignore */ }
+  }
+
+  async function loadSavedFilesFromDB() {
+    const items = await idbGetAll(IDB_STORE_FILES);
+    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.savedFiles = items;
+    renderSavedFilesList();
+  }
+
+  async function saveFileRecordToDB(record) {
+    state.savedFiles.unshift(record);
+    if (state.savedFiles.length > 60) {
+      const oldest = state.savedFiles.pop();
+      if (oldest) await idbDelete(IDB_STORE_FILES, oldest.id);
+    }
+    renderSavedFilesList();
+    await idbPut(IDB_STORE_FILES, record);
+  }
+
+  dom.clearHistoryBtn.addEventListener('click', async () => {
+    if (!state.savedFiles.length) return;
+    state.savedFiles = [];
+    renderSavedFilesList();
+    await idbClear(IDB_STORE_FILES);
+    toast('फ़ाइल वॉल्ट साफ़ कर दिया गया 🗑️');
+  });
+
+  // Direct Folder Save via File System Access API with seamless fallback
+  dom.pickFolderSaveBtn.addEventListener('click', async () => {
+    if (!state.contours.length) {
+      toast('पहले कोई डिज़ाइन तैयार करें');
+      return;
+    }
+    const outName = makeExportFileName('dxf');
+    const dxfStr = buildR12Dxf(state.contours, state.workW, state.workH, state.mmW, state.mmH, state.mirrorExport);
+    const blob = new Blob([dxfStr], { type: 'application/dxf' });
+
+    if (typeof window.showSaveFilePicker === 'function') {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: outName,
+          types: [{
+            description: 'AutoCAD R12 DXF File',
+            accept: { 'application/dxf': ['.dxf'] }
+          }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        await recordExportedFile(outName, 'DXF', `${state.mmW}×${state.mmH} mm`, dxfStr.length, dxfStr, '');
+        toast(`चुने हुए फ़ोल्डर में सेव हो गया: ${outName} ✅`);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // Fallback for Android WebView where showSaveFilePicker is restricted
+    const dataUri = `data:application/octet-stream;base64,${encodeUtf8ToBase64(dxfStr)}`;
+    triggerWebViewDownload(dataUri, blob, outName);
+    await recordExportedFile(outName, 'DXF', `${state.mmW}×${state.mmH} mm`, dxfStr.length, dxfStr, '');
+    toast('फ़ाइल Downloads व इन-ऐप वॉल्ट में सेव हो गई ✅');
+  });
+
+  function formatDateTimeHindi(ts) {
+    try {
+      const d = new Date(ts);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' • ' +
+        d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return 'अभी';
+    }
+  }
+
+  function renderSavedFilesList() {
+    const count = state.savedFiles.length;
+    if (count > 0) {
+      dom.filesTabBadge.textContent = count > 99 ? '99+' : String(count);
+      dom.filesTabBadge.classList.remove('hidden');
+      dom.emptyHistoryState.classList.add('hidden');
+      dom.savedFilesList.classList.remove('hidden');
+    } else {
+      dom.filesTabBadge.classList.add('hidden');
+      dom.emptyHistoryState.classList.remove('hidden');
+      dom.savedFilesList.classList.add('hidden');
+      dom.savedFilesList.innerHTML = '';
+      return;
+    }
+
+    dom.savedFilesList.innerHTML = state.savedFiles.map((item) => {
+      const fmtCls = item.format.toLowerCase();
+      return `
+        <div class="file-item" data-fid="${item.id}">
+          <div class="file-item-top">
+            <img src="${item.thumbUrl}" alt="${item.fileName}" class="file-mini-thumb" />
+            <div class="file-meta">
+              <div class="file-name-row">
+                <span class="fmt-tag ${fmtCls}">${item.format}</span>
+                <div class="file-title">${item.fileName}</div>
+              </div>
+              <div class="file-sub">${item.dims} • ${item.sizeKB} KB • ${formatDateTimeHindi(item.createdAt)}</div>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button type="button" class="btn-dark f-act-view" data-id="${item.id}">👁️ देखें / कोड</button>
+            <button type="button" class="btn-emerald f-act-wa" data-id="${item.id}">💬 WhatsApp</button>
+            <button type="button" class="btn-dark f-act-dl" data-id="${item.id}">⬇️ सेव</button>
+            <button type="button" class="btn-danger f-act-del" data-id="${item.id}">🗑️ हटाएं</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.querySelectorAll('.f-act-view').forEach((btn) => {
+      btn.addEventListener('click', () => openFileInspectModal(btn.getAttribute('data-id')));
+    });
+    document.querySelectorAll('.f-act-wa').forEach((btn) => {
+      btn.addEventListener('click', () => shareSavedFileToWhatsApp(btn.getAttribute('data-id')));
+    });
+    document.querySelectorAll('.f-act-dl').forEach((btn) => {
+      btn.addEventListener('click', () => redownloadSavedFileById(btn.getAttribute('data-id')));
+    });
+    document.querySelectorAll('.f-act-del').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const delId = btn.getAttribute('data-id');
+        state.savedFiles = state.savedFiles.filter((f) => f.id !== delId);
+        renderSavedFilesList();
+        await idbDelete(IDB_STORE_FILES, delId);
+        toast('फ़ाइल वॉल्ट से हटा दी गई');
+      });
+    });
+  }
+
+  function openFileInspectModal(id) {
+    const item = state.savedFiles.find((f) => f.id === id);
+    if (!item) return;
+    state.inspectingFileId = id;
+    dom.inspectModalTitle.textContent = item.fileName;
+    dom.inspectModalMeta.textContent = `${item.format} • ${item.dims} • ${item.sizeKB} KB`;
+    dom.inspectPreviewImg.src = item.fullImageUrl || item.thumbUrl;
+
+    if (item.textContent) {
+      dom.inspectCodeWrap.classList.remove('hidden');
+      dom.inspectCodeArea.value = item.textContent;
+    } else {
+      dom.inspectCodeWrap.classList.add('hidden');
+      dom.inspectCodeArea.value = '';
+    }
+    dom.fileInspectModal.classList.remove('hidden');
+  }
+
+  dom.closeInspectModalBtn.addEventListener('click', () => dom.fileInspectModal.classList.add('hidden'));
+  dom.fileInspectModal.addEventListener('click', (e) => {
+    if (e.target === dom.fileInspectModal) dom.fileInspectModal.classList.add('hidden');
+  });
+
+  dom.copyInspectCodeBtn.addEventListener('click', () => {
+    const code = dom.inspectCodeArea.value;
+    copyTextRobust(code);
+    toast('पूरा DXF / SVG कोड कॉपी हो गया 📋');
+  });
+
+  dom.modalWhatsappBtn.addEventListener('click', () => {
+    if (state.inspectingFileId) shareSavedFileToWhatsApp(state.inspectingFileId);
+  });
+
+  dom.modalRedownloadBtn.addEventListener('click', () => {
+    if (state.inspectingFileId) redownloadSavedFileById(state.inspectingFileId);
+  });
+
+  function savedItemToBlob(item) {
+    if (item.textContent) {
+      const mime = item.format === 'DXF' ? 'application/dxf' : 'image/svg+xml';
+      return new Blob([item.textContent], { type: mime });
+    }
+    if (item.fullImageUrl) {
+      const parts = item.fullImageUrl.split(',');
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: 'image/png' });
+    }
+    return null;
+  }
+
+  function copyTextRobust(text) {
+    if (!text) return;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { /* ignore */ }
+  }
+
+  // 3-Tier WhatsApp Share (Never triggers an unwanted duplicate download)
+  async function shareFileOrWhatsApp(fileObj, title, summaryText, rawCodeText) {
+    if (rawCodeText) copyTextRobust(rawCodeText);
+
+    // Tier 1: Native File Share Sheet (attaches real .dxf/.svg/.png file on Android Dual-WhatsApp)
+    if (typeof navigator.share === 'function' && fileObj) {
+      try {
+        await navigator.share({
+          files: [fileObj],
+          title: title,
+          text: summaryText
+        });
+        toast('शेयर शीट खुल गई ✅');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // Tier 2: Text Share Sheet if files array is unsupported
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: title,
+          text: summaryText
+        });
+        toast('WhatsApp / Share शीट खुल गई ✅');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    // Tier 3: Universal WhatsApp HTTPS API URL for WebView APK choosers
+    toast('WhatsApp खुल रहा है (DXF कोड कॉपी हो गया है) 💬');
+    const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`;
+    const win = window.open(waUrl, '_blank');
+    if (!win) {
+      window.location.href = waUrl;
+    }
+  }
+
+  async function shareSavedFileToWhatsApp(id) {
+    const item = state.savedFiles.find((f) => f.id === id);
+    if (!item) return;
+    const blob = savedItemToBlob(item);
+    const fileObj = blob
+      ? new File([blob], item.fileName, { type: blob.type || 'application/octet-stream' })
+      : null;
+    const summaryText = `✨ *MB LASER CREATION*\n📄 ${item.fileName}\n📐 ${item.dims} (${item.format})`;
+    await shareFileOrWhatsApp(fileObj, item.fileName, summaryText, item.textContent || '');
+  }
+
+  function encodeUtf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function triggerWebViewDownload(dataUri, blob, fileName) {
+    try {
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = dataUri;
+      a.setAttribute('download', fileName);
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) document.body.removeChild(a);
+      }, 4000);
+    } catch (e) { /* fallback below */ }
+
+    if (blob) {
+      try {
+        const url = URL.createObjectURL(blob);
+        const bLink = document.createElement('a');
+        bLink.style.display = 'none';
+        bLink.href = url;
+        bLink.setAttribute('download', fileName);
+        document.body.appendChild(bLink);
+        bLink.click();
+        setTimeout(() => {
+          if (bLink.parentNode) document.body.removeChild(bLink);
+          URL.revokeObjectURL(url);
+        }, 12000);
+      } catch (e) { /* already saved in IndexedDB Vault */ }
+    }
+  }
+
+  function redownloadSavedFileById(id) {
+    const item = state.savedFiles.find((f) => f.id === id);
+    if (!item) return;
+    const blob = savedItemToBlob(item);
+    if (item.textContent) {
+      const dataUri = `data:application/octet-stream;base64,${encodeUtf8ToBase64(item.textContent)}`;
+      triggerWebViewDownload(dataUri, blob, item.fileName);
+    } else if (item.fullImageUrl) {
+      const octetUri = item.fullImageUrl.replace(/^data:image\/png;base64,/, 'data:application/octet-stream;base64,');
+      triggerWebViewDownload(octetUri, blob, item.fileName);
+    }
+    toast(`फ़ाइल सेव हो गई: ${item.fileName} ✅`);
+  }
+
+  function makeMiniPreviewDataUrl() {
+    const src = state.vecCache;
+    if (!src || !src.width) return '';
+    const c = document.createElement('canvas');
+    const sc = Math.min(1, 220 / Math.max(src.width, src.height));
+    c.width = Math.max(24, Math.round(src.width * sc));
+    c.height = Math.max(24, Math.round(src.height * sc));
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+
+  async function recordExportedFile(fileName, format, dims, byteLen, textContent, fullImageUrl) {
+    const thumb = makeMiniPreviewDataUrl();
+    await saveFileRecordToDB({
+      id: 'file-' + Date.now(),
+      fileName,
+      format,
+      dims,
+      sizeKB: Math.max(1, Math.round(byteLen / 1024)),
+      createdAt: Date.now(),
+      thumbUrl: thumb,
+      fullImageUrl: fullImageUrl || thumb,
+      textContent: textContent || ''
+    });
+  }
+
+  // ==================== TOUCH-LOCKED SMART SLIDER ENGINE (dx > 12 && dx > dy * 1.6) ====================
+  const SLIDER_SPECS = {
+    thresh: {
+      min: 0, max: 220, step: 1,
+      get: () => state.threshold,
+      set: (v) => { state.threshold = v; dom.threshVal.textContent = v; },
+      onRelease: () => scheduleAsyncRetrace(false)
+    },
+    contrast: {
+      min: 0, max: 100, step: 1,
+      get: () => state.localContrast,
+      set: (v) => { state.localContrast = v; dom.contrastVal.textContent = `${v}%`; },
+      onRelease: () => scheduleAsyncRetrace(false)
+    },
+    corner: {
+      min: 0, max: 100, step: 1,
+      get: () => state.cornerLock,
+      set: (v) => { state.cornerLock = v; dom.cornerVal.textContent = `${v}%`; },
+      onRelease: () => scheduleAsyncRetrace(false)
+    },
+    smooth: {
+      min: 0, max: 4, step: 1,
+      get: () => state.smoothPasses,
+      set: (v) => { state.smoothPasses = v; dom.smoothVal.textContent = v; },
+      onRelease: () => scheduleAsyncRetrace(false)
+    },
+    dust: {
+      min: 0, max: 15, step: 1,
+      get: () => state.dustFilter,
+      set: (v) => { state.dustFilter = v; dom.dustVal.textContent = `${v} px`; },
+      onRelease: () => scheduleAsyncRetrace(false)
+    },
+    eraser: {
+      min: 6, max: 50, step: 1,
+      get: () => state.eraserRadius,
+      set: (v) => { state.eraserRadius = v; dom.eraserRadiusVal.textContent = `${v} px`; invalidateStage(); },
+      onRelease: () => {}
+    },
+    localThresh: {
+      min: 0, max: 220, step: 1,
+      get: () => state.localThresh,
+      set: (v) => { state.localThresh = v; dom.localThreshVal.textContent = v; },
+      onRelease: () => {}
+    }
+  };
+
+  function syncSliderVisual(key) {
+    const spec = SLIDER_SPECS[key];
+    if (!spec) return;
+    const val = spec.get();
+    const pct = Math.max(0, Math.min(100, ((val - spec.min) / (spec.max - spec.min)) * 100));
+    const fill = $('fill-' + key);
+    const thumb = $('thumb-' + key);
+    if (fill) fill.style.width = `${pct}%`;
+    if (thumb) thumb.style.left = `${pct}%`;
+  }
+
+  function syncAllSlidersVisual() {
+    Object.keys(SLIDER_SPECS).forEach((k) => {
+      SLIDER_SPECS[k].set(SLIDER_SPECS[k].get());
+      syncSliderVisual(k);
+    });
+  }
+
+  let sliderGesture = null;
+
+  function updateThumbFromClientX(key, track, clientX) {
+    const spec = SLIDER_SPECS[key];
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    const raw = spec.min + ratio * (spec.max - spec.min);
+    const snapped = Math.round(raw / spec.step) * spec.step;
+    const clamped = Math.max(spec.min, Math.min(spec.max, snapped));
+    spec.set(clamped);
+    syncSliderVisual(key);
+  }
+
+  function onSliderWindowTouchMove(e) {
+    if (!sliderGesture || !e.touches || !e.touches.length) return;
+    const t = e.touches[0];
+    const dx = Math.abs(t.clientX - sliderGesture.startX);
+    const dy = Math.abs(t.clientY - sliderGesture.startY);
+
+    if (sliderGesture.locked === 'pending') {
+      if (dx > 12 && dx > dy * 1.6) {
+        sliderGesture.locked = 'horizontal';
+        sliderGesture.thumb.classList.add('grabbed');
+      } else if (dy > 8) {
+        cleanupSliderWindowListeners();
+        return;
+      } else {
+        return;
+      }
+    }
+
+    if (sliderGesture.locked === 'horizontal') {
+      if (e.cancelable) e.preventDefault();
+      updateThumbFromClientX(sliderGesture.key, sliderGesture.track, t.clientX);
+    }
+  }
+
+  function onSliderWindowTouchEnd() {
+    if (!sliderGesture) return;
+    const { key, thumb, locked } = sliderGesture;
+    cleanupSliderWindowListeners();
+    if (locked === 'horizontal') {
+      thumb.classList.remove('grabbed');
+      SLIDER_SPECS[key].onRelease();
+    }
+  }
+
+  function cleanupSliderWindowListeners() {
+    if (sliderGesture && sliderGesture.thumb) {
+      sliderGesture.thumb.classList.remove('grabbed');
+    }
+    sliderGesture = null;
+    window.removeEventListener('touchmove', onSliderWindowTouchMove);
+    window.removeEventListener('touchend', onSliderWindowTouchEnd);
+    window.removeEventListener('touchcancel', onSliderWindowTouchEnd);
+  }
+
+  let mouseSliderDrag = null;
+  Object.keys(SLIDER_SPECS).forEach((key) => {
+    const thumb = $('thumb-' + key);
+    const track = $('track-' + key);
+    if (!thumb || !track) return;
+
+    function handleTouchStart(e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      cleanupSliderWindowListeners();
+      sliderGesture = {
+        key,
+        track,
+        thumb,
+        startX: t.clientX,
+        startY: t.clientY,
+        locked: 'pending'
+      };
+      window.addEventListener('touchmove', onSliderWindowTouchMove, { passive: false });
+      window.addEventListener('touchend', onSliderWindowTouchEnd);
+      window.addEventListener('touchcancel', onSliderWindowTouchEnd);
+    }
+
+    thumb.addEventListener('touchstart', handleTouchStart, { passive: true });
+    track.addEventListener('touchstart', handleTouchStart, { passive: true });
+
+    thumb.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      thumb.classList.add('grabbed');
+      mouseSliderDrag = { key, track, thumb };
+    });
+
+    track.addEventListener('mousedown', (e) => {
+      if (e.target === thumb) return;
+      updateThumbFromClientX(key, track, e.clientX);
+      SLIDER_SPECS[key].onRelease();
+    });
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!mouseSliderDrag) return;
+    updateThumbFromClientX(mouseSliderDrag.key, mouseSliderDrag.track, e.clientX);
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!mouseSliderDrag) return;
+    const { key, thumb } = mouseSliderDrag;
+    thumb.classList.remove('grabbed');
+    mouseSliderDrag = null;
+    SLIDER_SPECS[key].onRelease();
+  });
+
+  document.querySelectorAll('.step-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-step-target');
+      const delta = parseFloat(btn.getAttribute('data-step'));
+      const spec = SLIDER_SPECS[key];
+      if (!spec) return;
+      const next = Math.max(spec.min, Math.min(spec.max, spec.get() + delta));
+      spec.set(next);
+      syncSliderVisual(key);
+      spec.onRelease();
+    });
+  });
+
+  // ==================== 120FPS CAMERA & PURE #mainCanvas TOUCH GESTURES ====================
+  function getPaneWidth() {
+    return state.viewMode === 'dual' ? viewW * 0.5 : viewW;
+  }
+
+  function getDisplayedDim() {
+    if (state.cropOpen && state.rawCanvas) {
+      return { w: state.rawCanvas.width, h: state.rawCanvas.height };
+    }
+    return {
+      w: state.vecCache.width || 800,
+      h: state.vecCache.height || 800
+    };
+  }
+
+  function computeFit() {
+    const pw = getPaneWidth();
+    const img = getDisplayedDim();
+    if (!pw || !viewH || !img.w || !img.h) return;
+    const pad = 20;
+    state.fitScale = Math.min((pw - pad) / img.w, (viewH - pad) / img.h);
+    state.fitTx = (pw - img.w * state.fitScale) * 0.5;
+    state.fitTy = (viewH - img.h * state.fitScale) * 0.5;
+  }
+
+  function getScreenXform() {
+    return {
+      absScale: state.fitScale * state.scale,
+      tx: state.fitTx + state.panX,
+      ty: state.fitTy + state.panY
+    };
+  }
+
+  function clampCamera() {
+    const pw = getPaneWidth();
+    const img = getDisplayedDim();
+    const { absScale, tx, ty } = getScreenXform();
+    const sw = img.w * absScale;
+    const sh = img.h * absScale;
+    const margin = 44;
+
+    let ntx = tx;
+    let nty = ty;
+
+    if (sw <= pw) {
+      const cx = (pw - sw) * 0.5;
+      ntx = Math.max(cx - pw * 0.35, Math.min(cx + pw * 0.35, tx));
+    } else {
+      ntx = Math.max(pw - sw - margin, Math.min(margin, tx));
+    }
+
+    if (sh <= viewH) {
+      const cy = (viewH - sh) * 0.5;
+      nty = Math.max(cy - viewH * 0.35, Math.min(cy + viewH * 0.35, ty));
+    } else {
+      nty = Math.max(viewH - sh - margin, Math.min(margin, ty));
+    }
+
+    state.panX = ntx - state.fitTx;
+    state.panY = nty - state.fitTy;
+  }
+
+  function resetCameraToFit(animate) {
+    computeFit();
+    state.velX = 0;
+    state.velY = 0;
+    if (animate) {
+      startZoomTween(1.0, 0, 0);
+    } else {
+      state.tweening = false;
+      state.scale = 1.0;
+      state.panX = 0;
+      state.panY = 0;
+      invalidateStage();
+    }
+    if (state.cropOpen) positionCropOverlay();
+  }
+
+  function startZoomTween(toScale, toPanX, toPanY) {
+    state.tweening = true;
+    state.tweenStart = performance.now();
+    state.tweenFrom = { scale: state.scale, panX: state.panX, panY: state.panY };
+    state.tweenTo = { scale: toScale, panX: toPanX, panY: toPanY };
+    invalidateStage();
+  }
+
+  function resizeStage() {
+    const rect = dom.viewportWrap.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = Math.max(1, Math.floor(rect.width));
+    viewH = Math.max(1, Math.floor(rect.height));
+    dom.mainCanvas.width = Math.floor(viewW * dpr);
+    dom.mainCanvas.height = Math.floor(viewH * dpr);
+    computeFit();
+    clampCamera();
+    invalidateStage();
+    if (state.cropOpen) positionCropOverlay();
+  }
+
+  function renderFrameLoop(now) {
+    if (state.tweening) {
+      const t = Math.min(1, (now - state.tweenStart) / state.tweenDur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      state.scale = state.tweenFrom.scale + (state.tweenTo.scale - state.tweenFrom.scale) * ease;
+      state.panX = state.tweenFrom.panX + (state.tweenTo.panX - state.tweenFrom.panX) * ease;
+      state.panY = state.tweenFrom.panY + (state.tweenTo.panY - state.tweenFrom.panY) * ease;
+      if (t >= 1) state.tweening = false;
+      state.dirtyStage = true;
+    }
+
+    if (!gesture.active && (Math.abs(state.velX) > 0.15 || Math.abs(state.velY) > 0.15)) {
+      state.panX += state.velX;
+      state.panY += state.velY;
+      state.velX *= 0.91;
+      state.velY *= 0.91;
+      clampCamera();
+      state.dirtyStage = true;
+    } else if (!gesture.active) {
+      state.velX = 0;
+      state.velY = 0;
+    }
+
+    if (state.dirtyStage) {
+      state.dirtyStage = false;
+      paintStage();
+      dom.zoomChip.textContent = `${Math.round(state.scale * 100)}%`;
+      if (state.cropOpen) positionCropOverlay();
+    }
+
+    requestAnimationFrame(renderFrameLoop);
+  }
+
+  function paintStage() {
+    const ctx = ctx2d;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    ctx.fillStyle = '#060911';
+    ctx.fillRect(0, 0, viewW, viewH);
+
+    ctx.fillStyle = '#182236';
+    for (let x = 12; x < viewW; x += 24) {
+      for (let y = 12; y < viewH; y += 24) {
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+    }
+
+    const srcBmp = state.cropOpen && state.rawCanvas ? state.rawCanvas : state.origCache;
+    const vecBmp = state.vecCache;
+    const img = getDisplayedDim();
+    const { absScale, tx, ty } = getScreenXform();
+    const dw = img.w * absScale;
+    const dh = img.h * absScale;
+
+    if (srcBmp && srcBmp.width > 0 && vecBmp && vecBmp.width > 0) {
+      if (state.viewMode === 'dual') {
+        const half = viewW * 0.5;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, half - 1, viewH);
+        ctx.clip();
+        paintArtboard(ctx, srcBmp, tx, ty, dw, dh);
+        ctx.restore();
+
+        ctx.fillStyle = '#26354f';
+        ctx.fillRect(half - 1, 0, 2, viewH);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(half + 1, 0, half - 1, viewH);
+        ctx.clip();
+        paintArtboard(ctx, vecBmp, half + tx, ty, dw, dh);
+        paintInteractiveOverlays(ctx, half + tx, ty, absScale);
+        ctx.restore();
+
+      } else if (state.viewMode === 'split') {
+        const sx = viewW * state.splitRatio;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, sx, viewH);
+        ctx.clip();
+        paintArtboard(ctx, srcBmp, tx, ty, dw, dh);
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sx, 0, viewW - sx, viewH);
+        ctx.clip();
+        paintArtboard(ctx, vecBmp, tx, ty, dw, dh);
+        paintInteractiveOverlays(ctx, tx, ty, absScale);
+        ctx.restore();
+
+      } else {
+        paintArtboard(ctx, vecBmp, tx, ty, dw, dh);
+        paintInteractiveOverlays(ctx, tx, ty, absScale);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function paintArtboard(ctx, bmp, x, y, w, h) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+    ctx.drawImage(bmp, x, y, w, h);
+  }
+
+  function paintInteractiveOverlays(ctx, offX, offY, absScale) {
+    const cacheScale = (state.vecCache.width || 1) / Math.max(1, state.workW);
+    const kScale = absScale * cacheScale;
+
+    if (state.selectedId !== null) {
+      const sel = state.contours.find((c) => c.id === state.selectedId);
+      if (sel) {
+        const p = sel.points;
+        ctx.save();
+        ctx.translate(offX, offY);
+        ctx.scale(kScale, kScale);
+
+        ctx.strokeStyle = 'rgba(245, 185, 66, 0.44)';
+        ctx.lineWidth = Math.max(8 / kScale, state.workW / 160);
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p[0].x, p[0].y);
+        for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#f5b942';
+        ctx.lineWidth = Math.max(2.6 / kScale, state.workW / 420);
+        ctx.stroke();
+        ctx.restore();
+
+        const step = Math.max(1, Math.ceil(p.length / 130));
+        for (let j = 0; j < p.length; j += step) {
+          const sx = offX + p[j].x * kScale;
+          const sy = offY + p[j].y * kScale;
+          const grabbed = state.draggingNode && state.draggingNode.vertexIdx === j;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(sx, sy, grabbed ? 6.5 : 4.2, 0, Math.PI * 2);
+          ctx.fillStyle = grabbed ? '#f5b942' : '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#0b0f17';
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    if (state.markedDeleteIds.size > 0) {
+      ctx.save();
+      ctx.translate(offX, offY);
+      ctx.scale(kScale, kScale);
+      ctx.strokeStyle = '#f5b942';
+      ctx.lineWidth = Math.max(3 / kScale, state.workW / 320);
+      ctx.beginPath();
+      for (let i = 0; i < state.contours.length; i++) {
+        const c = state.contours[i];
+        if (!state.markedDeleteIds.has(c.id)) continue;
+        const p = c.points;
+        ctx.moveTo(p[0].x, p[0].y);
+        for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+        ctx.closePath();
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (state.tool === 'erase' && state.cursorWorkPt) {
+      const sx = offX + state.cursorWorkPt.x * kScale;
+      const sy = offY + state.cursorWorkPt.y * kScale;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sx, sy, state.eraserRadius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(245, 185, 66, 0.24)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#f5b942';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (state.tool === 'box' && state.boxSelection) {
+      const b = state.boxSelection;
+      const x = offX + Math.min(b.x1, b.x2) * kScale;
+      const y = offY + Math.min(b.y1, b.y2) * kScale;
+      const w = Math.abs(b.x2 - b.x1) * kScale;
+      const h = Math.abs(b.y2 - b.y1) * kScale;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 71, 87, 0.22)';
+      ctx.fillRect(x, y, w, h);
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#ff4757';
+      ctx.strokeRect(x, y, w, h);
+      ctx.restore();
+    }
+  }
+
+  // ==================== GESTURE ENGINE BOUND EXCLUSIVELY TO #mainCanvas ====================
+  const gesture = {
+    active: false,
+    mode: 'none',
+    maxTouches: 0,
+    startTime: 0,
+    startRawX: 0,
+    startRawY: 0,
+    travel: 0,
+    anchorX: 0,
+    anchorY: 0,
+    anchorPanX: 0,
+    anchorPanY: 0,
+    anchorDist: 1,
+    anchorScale: 1,
+    lastTime: 0,
+    lastX: 0,
+    lastY: 0,
+    lastTapTime: 0,
+    lastTapX: 0,
+    lastTapY: 0
+  };
+
+  function getCanvasTouch(t, rect) {
+    let lx = t.clientX - rect.left;
+    const ly = t.clientY - rect.top;
+    if (state.viewMode === 'dual' && lx > viewW * 0.5) lx -= viewW * 0.5;
+    return { x: lx, y: ly, rawX: t.clientX - rect.left, rawY: ly };
+  }
+
+  function syncAnchors(touches, rect) {
+    if (touches.length === 1) {
+      const p = getCanvasTouch(touches[0], rect);
+      gesture.mode = 'pan';
+      gesture.anchorX = p.x;
+      gesture.anchorY = p.y;
+      gesture.anchorPanX = state.panX;
+      gesture.anchorPanY = state.panY;
+      gesture.lastX = p.x;
+      gesture.lastY = p.y;
+      gesture.lastTime = performance.now();
+    } else if (touches.length >= 2) {
+      const p0 = getCanvasTouch(touches[0], rect);
+      const p1 = getCanvasTouch(touches[1], rect);
+      gesture.mode = 'pinch';
+      gesture.anchorX = (p0.x + p1.x) * 0.5;
+      gesture.anchorY = (p0.y + p1.y) * 0.5;
+      gesture.anchorPanX = state.panX;
+      gesture.anchorPanY = state.panY;
+      gesture.anchorDist = Math.max(10, Math.hypot(p1.rawX - p0.rawX, p1.rawY - p0.rawY));
+      gesture.anchorScale = state.scale;
+    }
+  }
+
+  function getWorkScreenScale() {
+    const { absScale } = getScreenXform();
+    const cacheScale = (state.vecCache.width || 1) / Math.max(1, state.workW);
+    return absScale * cacheScale;
+  }
+
+  function hitTestNode(rawX, rawY) {
+    if (state.selectedId === null) return null;
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel) return null;
+    const wp = rawToWork(rawX, rawY);
+    if (!wp) return null;
+    const hitR = 20 / getWorkScreenScale();
+    const pts = sel.points;
+    const step = Math.max(1, Math.ceil(pts.length / 130));
+    let best = null;
+    let bestDist = hitR;
+    for (let j = 0; j < pts.length; j += step) {
+      const d = Math.hypot(wp.x - pts[j].x, wp.y - pts[j].y);
+      if (d < bestDist) {
+        bestDist = d;
+        best = { contourId: sel.id, vertexIdx: j, moved: false };
+      }
+    }
+    return best;
+  }
+
+  function applyNodeDrag(wp) {
+    if (!state.draggingNode || !wp) return;
+    const c = state.contours.find((item) => item.id === state.draggingNode.contourId);
+    if (!c) return;
+    const idx = state.draggingNode.vertexIdx;
+    const pts = c.points;
+    const n = pts.length;
+    const dx = wp.x - pts[idx].x;
+    const dy = wp.y - pts[idx].y;
+    if (Math.hypot(dx, dy) > 0.2) state.draggingNode.moved = true;
+
+    const span = Math.min(4, Math.floor(n / 6));
+    for (let off = -span; off <= span; off++) {
+      const w = Math.cos((off / (span + 1)) * (Math.PI * 0.5));
+      const k = (idx + off + n) % n;
+      pts[k].x = Math.max(0, Math.min(state.workW, pts[k].x + dx * w));
+      pts[k].y = Math.max(0, Math.min(state.workH, pts[k].y + dy * w));
+    }
+    c.bbox = calcBBox(pts);
+    c.area = Math.abs(calcSignedArea(pts));
+  }
+
+  dom.mainCanvas.addEventListener('touchstart', (e) => {
+    if (splitDragging || cropDragging) return;
+    if (e.cancelable) e.preventDefault();
+
+    state.tweening = false;
+    state.velX = 0;
+    state.velY = 0;
+
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    const count = e.touches.length;
+    const p0 = getCanvasTouch(e.touches[0], rect);
+
+    if (count >= 2) {
+      gesture.active = true;
+      gesture.maxTouches = count;
+      state.draggingNode = null;
+      state.cursorWorkPt = null;
+      state.boxSelection = null;
+      state.markedDeleteIds.clear();
+      syncAnchors(e.touches, rect);
+      invalidateStage();
+      return;
+    }
+
+    if (!gesture.active) {
+      gesture.active = true;
+      gesture.maxTouches = 1;
+      gesture.startTime = performance.now();
+      gesture.startRawX = p0.rawX;
+      gesture.startRawY = p0.rawY;
+      gesture.travel = 0;
+    }
+
+    if (state.tool === 'select') {
+      const hit = hitTestNode(p0.rawX, p0.rawY);
+      if (hit) {
+        gesture.mode = 'node';
+        state.draggingNode = hit;
+        invalidateStage();
+        return;
+      }
+    } else if (state.tool === 'erase') {
+      const wp = rawToWork(p0.rawX, p0.rawY);
+      if (wp) {
+        gesture.mode = 'erase';
+        state.cursorWorkPt = wp;
+        markEraserHits(wp);
+        invalidateStage();
+        return;
+      }
+    } else if (state.tool === 'box') {
+      const wp = rawToWork(p0.rawX, p0.rawY);
+      if (wp) {
+        gesture.mode = 'box';
+        state.boxSelection = { x1: wp.x, y1: wp.y, x2: wp.x, y2: wp.y };
+        invalidateStage();
+        return;
+      }
+    }
+
+    syncAnchors(e.touches, rect);
+  }, { passive: false });
+
+  dom.mainCanvas.addEventListener('touchmove', (e) => {
+    if (!gesture.active || splitDragging || cropDragging) return;
+    if (e.cancelable) e.preventDefault();
+
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    const count = e.touches.length;
+
+    if (count >= 2) {
+      if (gesture.mode !== 'pinch') {
+        syncAnchors(e.touches, rect);
+        return;
+      }
+      const p0 = getCanvasTouch(e.touches[0], rect);
+      const p1 = getCanvasTouch(e.touches[1], rect);
+      const midX = (p0.x + p1.x) * 0.5;
+      const midY = (p0.y + p1.y) * 0.5;
+      const dist = Math.max(10, Math.hypot(p1.rawX - p0.rawX, p1.rawY - p0.rawY));
+      gesture.travel += 12;
+
+      const rawScale = gesture.anchorScale * (dist / gesture.anchorDist);
+      const nextScale = Math.max(0.2, Math.min(16.0, rawScale));
+      const ratio = nextScale / gesture.anchorScale;
+
+      const anchorTx = state.fitTx + gesture.anchorPanX;
+      const anchorTy = state.fitTy + gesture.anchorPanY;
+      const nextTx = midX - (gesture.anchorX - anchorTx) * ratio;
+      const nextTy = midY - (gesture.anchorY - anchorTy) * ratio;
+
+      state.scale = nextScale;
+      state.panX = nextTx - state.fitTx;
+      state.panY = nextTy - state.fitTy;
+      clampCamera();
+      invalidateStage();
+      return;
+    }
+
+    const p = getCanvasTouch(e.touches[0], rect);
+
+    if (gesture.mode === 'node' && state.draggingNode) {
+      const wp = rawToWork(p.rawX, p.rawY);
+      if (wp) {
+        applyNodeDrag(wp);
+        rebuildVecCache();
+        invalidateStage();
+      }
+      return;
+    }
+
+    if (gesture.mode === 'erase') {
+      const wp = rawToWork(p.rawX, p.rawY);
+      if (wp) {
+        state.cursorWorkPt = wp;
+        markEraserHits(wp);
+        invalidateStage();
+      }
+      return;
+    }
+
+    if (gesture.mode === 'box' && state.boxSelection) {
+      const wp = rawToWork(p.rawX, p.rawY);
+      if (wp) {
+        state.boxSelection.x2 = wp.x;
+        state.boxSelection.y2 = wp.y;
+        markBoxHits(state.boxSelection);
+        invalidateStage();
+      }
+      return;
+    }
+
+    if (gesture.mode === 'pan') {
+      const now = performance.now();
+      const dt = Math.max(4, now - gesture.lastTime);
+      const dx = p.x - gesture.lastX;
+      const dy = p.y - gesture.lastY;
+      gesture.travel += Math.hypot(dx, dy);
+
+      const vx = (dx / dt) * 16.67;
+      const vy = (dy / dt) * 16.67;
+      state.velX = state.velX * 0.45 + vx * 0.55;
+      state.velY = state.velY * 0.45 + vy * 0.55;
+
+      state.panX = gesture.anchorPanX + (p.x - gesture.anchorX);
+      state.panY = gesture.anchorPanY + (p.y - gesture.anchorY);
+      clampCamera();
+
+      gesture.lastX = p.x;
+      gesture.lastY = p.y;
+      gesture.lastTime = now;
+      invalidateStage();
+    }
+  }, { passive: false });
+
+  dom.mainCanvas.addEventListener('touchend', (e) => {
+    if (!gesture.active) return;
+    const rect = dom.mainCanvas.getBoundingClientRect();
+
+    if (e.touches.length > 0) {
+      state.velX = 0;
+      state.velY = 0;
+      syncAnchors(e.touches, rect);
+      return;
+    }
+
+    const ended = gesture.mode;
+    gesture.active = false;
+    gesture.mode = 'none';
+
+    if (ended === 'node') {
+      if (state.draggingNode && state.draggingNode.moved) {
+        pushUndoState();
+        toast('कर्व का आकार अपडेट हो गया ✨');
+      }
+      state.draggingNode = null;
+      invalidateStage();
+      return;
+    }
+
+    if (ended === 'erase') {
+      state.cursorWorkPt = null;
+      commitMarkedDeletes();
+      invalidateStage();
+      return;
+    }
+
+    if (ended === 'box') {
+      state.boxSelection = null;
+      commitMarkedDeletes();
+      invalidateStage();
+      return;
+    }
+
+    const elapsed = performance.now() - gesture.startTime;
+    if (performance.now() - gesture.lastTime > 70) {
+      state.velX = 0;
+      state.velY = 0;
+    }
+
+    if (gesture.maxTouches === 1 && gesture.travel < 9 && elapsed < 300) {
+      state.velX = 0;
+      state.velY = 0;
+      const now = performance.now();
+      const isDoubleTap = (now - gesture.lastTapTime < 290) &&
+        Math.hypot(gesture.startRawX - gesture.lastTapX, gesture.startRawY - gesture.lastTapY) < 28;
+
+      if (isDoubleTap && state.tool === 'pan') {
+        gesture.lastTapTime = 0;
+        doubleTapZoom(gesture.startRawX, gesture.startRawY);
+      } else {
+        gesture.lastTapTime = now;
+        gesture.lastTapX = gesture.startRawX;
+        gesture.lastTapY = gesture.startRawY;
+        if (state.tool === 'select') selectCurveAtRaw(gesture.startRawX, gesture.startRawY);
+        else toggleCurveRoleAtRaw(gesture.startRawX, gesture.startRawY);
+      }
+    }
+    invalidateStage();
+  });
+
+  dom.mainCanvas.addEventListener('touchcancel', () => {
+    gesture.active = false;
+    state.velX = 0;
+    state.velY = 0;
+    state.draggingNode = null;
+    state.cursorWorkPt = null;
+    state.boxSelection = null;
+    state.markedDeleteIds.clear();
+    invalidateStage();
+  });
+
+  // Desktop Mouse Support on #mainCanvas
+  let mouseAct = null;
+  dom.mainCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    state.tweening = false;
+    state.velX = 0;
+    state.velY = 0;
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    let lx = e.clientX - rect.left;
+    const ly = e.clientY - rect.top;
+    if (state.viewMode === 'dual' && lx > viewW * 0.5) lx -= viewW * 0.5;
+
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    const nextScale = Math.max(0.2, Math.min(16.0, state.scale * factor));
+    const ratio = nextScale / state.scale;
+    const curTx = state.fitTx + state.panX;
+    const curTy = state.fitTy + state.panY;
+
+    state.scale = nextScale;
+    state.panX = (lx - (lx - curTx) * ratio) - state.fitTx;
+    state.panY = (ly - (ly - curTy) * ratio) - state.fitTy;
+    clampCamera();
+    invalidateStage();
+  }, { passive: false });
+
+  dom.mainCanvas.addEventListener('mousedown', (e) => {
+    if (splitDragging || cropDragging) return;
+    state.tweening = false;
+    state.velX = 0;
+    state.velY = 0;
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    const rawX = e.clientX - rect.left;
+    const rawY = e.clientY - rect.top;
+
+    if (state.tool === 'select') {
+      const hit = hitTestNode(rawX, rawY);
+      if (hit) {
+        mouseAct = { type: 'node' };
+        state.draggingNode = hit;
+        invalidateStage();
+        return;
+      }
+    } else if (state.tool === 'erase') {
+      const wp = rawToWork(rawX, rawY);
+      if (wp) {
+        mouseAct = { type: 'erase' };
+        state.cursorWorkPt = wp;
+        markEraserHits(wp);
+        invalidateStage();
+        return;
+      }
+    } else if (state.tool === 'box') {
+      const wp = rawToWork(rawX, rawY);
+      if (wp) {
+        mouseAct = { type: 'box' };
+        state.boxSelection = { x1: wp.x, y1: wp.y, x2: wp.x, y2: wp.y };
+        invalidateStage();
+        return;
+      }
+    }
+
+    mouseAct = {
+      type: 'pan',
+      startX: e.clientX,
+      startY: e.clientY,
+      origPanX: state.panX,
+      origPanY: state.panY,
+      moved: false
+    };
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (splitDragging) {
+      const rect = dom.mainCanvas.getBoundingClientRect();
+      state.splitRatio = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / Math.max(1, viewW)));
+      dom.splitHit.style.left = `${state.splitRatio * 100}%`;
+      invalidateStage();
+      return;
+    }
+
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    const rawX = e.clientX - rect.left;
+    const rawY = e.clientY - rect.top;
+
+    if (!mouseAct && state.tool === 'erase') {
+      state.cursorWorkPt = rawToWork(rawX, rawY);
+      invalidateStage();
+      return;
+    }
+
+    if (!mouseAct) return;
+
+    if (mouseAct.type === 'node' && state.draggingNode) {
+      const wp = rawToWork(rawX, rawY);
+      if (wp) {
+        applyNodeDrag(wp);
+        rebuildVecCache();
+        invalidateStage();
+      }
+      return;
+    }
+
+    if (mouseAct.type === 'erase') {
+      const wp = rawToWork(rawX, rawY);
+      if (wp) {
+        state.cursorWorkPt = wp;
+        markEraserHits(wp);
+        invalidateStage();
+      }
+      return;
+    }
+
+    if (mouseAct.type === 'box' && state.boxSelection) {
+      const wp = rawToWork(rawX, rawY);
+      if (wp) {
+        state.boxSelection.x2 = wp.x;
+        state.boxSelection.y2 = wp.y;
+        markBoxHits(state.boxSelection);
+        invalidateStage();
+      }
+      return;
+    }
+
+    const dx = e.clientX - mouseAct.startX;
+    const dy = e.clientY - mouseAct.startY;
+    if (Math.hypot(dx, dy) > 5) mouseAct.moved = true;
+    state.panX = mouseAct.origPanX + dx;
+    state.panY = mouseAct.origPanY + dy;
+    clampCamera();
+    invalidateStage();
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (mouseAct) {
+      if (mouseAct.type === 'node') {
+        if (state.draggingNode && state.draggingNode.moved) {
+          pushUndoState();
+          toast('कर्व का आकार अपडेट हो गया ✨');
+        }
+        state.draggingNode = null;
+        invalidateStage();
+      } else if (mouseAct.type === 'erase') {
+        commitMarkedDeletes();
+      } else if (mouseAct.type === 'box') {
+        state.boxSelection = null;
+        commitMarkedDeletes();
+      } else if (!mouseAct.moved) {
+        const rect = dom.mainCanvas.getBoundingClientRect();
+        const rawX = e.clientX - rect.left;
+        const rawY = e.clientY - rect.top;
+        if (state.tool === 'select') selectCurveAtRaw(rawX, rawY);
+        else toggleCurveRoleAtRaw(rawX, rawY);
+      }
+    }
+    mouseAct = null;
+    splitDragging = false;
+  });
+
+  function doubleTapZoom(rawX, rawY) {
+    const pw = getPaneWidth();
+    const lx = (state.viewMode === 'dual' && rawX > pw) ? rawX - pw : rawX;
+    if (state.scale > 1.4) {
+      resetCameraToFit(true);
+    } else {
+      const targetScale = 2.6;
+      const ratio = targetScale / state.scale;
+      const curTx = state.fitTx + state.panX;
+      const curTy = state.fitTy + state.panY;
+      const nextPanX = (lx - (lx - curTx) * ratio) - state.fitTx;
+      const nextPanY = (rawY - (rawY - curTy) * ratio) - state.fitTy;
+      startZoomTween(targetScale, nextPanX, nextPanY);
+    }
+  }
+
+  dom.fitBtn.addEventListener('click', () => resetCameraToFit(true));
+
+  // Split Handle Drag
+  let splitDragging = false;
+  dom.splitHit.addEventListener('mousedown', (e) => { e.stopPropagation(); splitDragging = true; });
+  dom.splitHit.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    splitDragging = true;
+  }, { passive: false });
+  dom.splitHit.addEventListener('touchmove', (e) => {
+    if (!splitDragging) return;
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    const rect = dom.mainCanvas.getBoundingClientRect();
+    state.splitRatio = Math.max(0.05, Math.min(0.95, (e.touches[0].clientX - rect.left) / Math.max(1, viewW)));
+    dom.splitHit.style.left = `${state.splitRatio * 100}%`;
+    invalidateStage();
+  }, { passive: false });
+  dom.splitHit.addEventListener('touchend', () => { splitDragging = false; });
+
+  // ==================== TAB 1: 4 PRECISION MODES & AI YANTRA INSPECTOR ====================
+  const MODE_META = {
+    yantra: {
+      chip: '🕉️ यंत्र मोड',
+      desc: '1350px स्मार्ट HD + 2x सब-पिक्सेल कोना-सुरक्षा: संस्कृत मात्राएं, शिरोरेखा और अनुस्वार (ं) बिल्कुल पैने रहेंगे।',
+      contrast: 75, corner: 85, smooth: 1, dust: 2
+    },
+    photo: {
+      chip: '👤 फ़ोटो मोड',
+      desc: '1000px तेज़ पोर्ट्रेट HD + आँख, होंठ, बाल और मेहंदी के लिए स्मूथ 2-पास कर्व सक्रिय।',
+      contrast: 65, corner: 45, smooth: 2, dust: 5
+    },
+    logo: {
+      chip: '💎 लोगो मोड',
+      desc: '1100px ज्वेलरी मोटिफ़, कड़ा और साफ़ लोगो के लिए बोल्ड व चिकने कर्व सक्रिय।',
+      contrast: 35, corner: 60, smooth: 3, dust: 8
+    },
+    auto: {
+      chip: '⚡ स्मार्ट ऑटो',
+      desc: 'इमेज की बारीकी और शार्पनेस जांचकर अपने आप यंत्र या फ़ोटो सेटिंग चुनता है।',
+      contrast: 70, corner: 80, smooth: 1, dust: 2
+    }
+  };
+
+  function applyTracingModePreset(mode, retraceNow) {
+    state.traceMode = mode;
+    document.querySelectorAll('.trace-mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tmode') === mode);
+    });
+    const m = MODE_META[mode] || MODE_META.yantra;
+    dom.activeModeChip.textContent = m.chip;
+    dom.modeDescText.textContent = m.desc;
+
+    if (mode !== 'auto') {
+      state.localContrast = m.contrast;
+      state.cornerLock = m.corner;
+      state.smoothPasses = m.smooth;
+      state.dustFilter = m.dust;
+      syncAllSlidersVisual();
+    }
+    if (retraceNow && state.rawCanvas) {
+      prepareAndTraceAll(false);
+    }
+  }
+
+  document.querySelectorAll('.trace-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyTracingModePreset(btn.getAttribute('data-tmode'), true);
+      toast(`मोड बदला: ${btn.textContent}`);
+    });
+  });
+
+  function triggerMainPhotoPick() {
+    dom.mainPhotoInput.value = '';
+    dom.mainPhotoInput.click();
+  }
+
+  dom.pickMainPhotoBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerMainPhotoPick(); });
+  dom.uploadDropCard.addEventListener('click', triggerMainPhotoPick);
+  dom.mainPhotoInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) loadMainImageFile(e.target.files[0]);
+  });
+
+  [dom.mainCanvas, dom.uploadDropCard].forEach((zone) => {
+    zone.addEventListener('dragover', (e) => e.preventDefault());
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadMainImageFile(e.dataTransfer.files[0]);
+    });
+  });
+
+  window.addEventListener('paste', (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') !== -1) {
+        const f = items[i].getAsFile();
+        if (f) { loadMainImageFile(f, 'pasted-design'); break; }
+      }
+    }
+  });
+
+  function loadMainImageFile(file, fallback) {
+    if (!file.type.startsWith('image/')) {
+      toast('कृपया सही इमेज फ़ाइल चुनें');
+      return;
+    }
+    state.fileName = (file.name || fallback || 'laser-design').replace(/\.[^/.]+$/, '');
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0);
+        setSourceCanvas(c, false);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setSourceCanvas(canvas, silent) {
+    if (state.cropOpen) setCropOpen(false);
+    state.rawCanvas = canvas;
+    state.appliedCrop = null;
+    state.cropRect = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+    prepareAndTraceAll(!silent);
+  }
+
+  // ==================== 8-HANDLE CROP BOX & SIBLING #cropBar ====================
+  function setCropOpen(flag) {
+    state.cropOpen = flag;
+    dom.cropToggleBtn.classList.toggle('active', flag);
+    dom.cropToggleBtn.textContent = flag ? '✅ क्रॉप लागू करें' : '✂️ क्रॉप बॉक्स';
+    if (flag) {
+      if (state.viewMode !== 'dual') document.querySelector('.view-pill[data-mode="dual"]').click();
+      dom.cropFrame.classList.remove('hidden');
+      dom.cropBar.classList.remove('hidden');
+      resetCameraToFit(false);
+      positionCropOverlay();
+    } else {
+      dom.cropFrame.classList.add('hidden');
+      dom.cropBar.classList.add('hidden');
+      resetCameraToFit(false);
+    }
+    invalidateStage();
+  }
+
+  dom.cropToggleBtn.addEventListener('click', () => {
+    if (!state.cropOpen) setCropOpen(true);
+    else commitCropBox();
+  });
+  dom.cropApplyFloat.addEventListener('click', (e) => {
+    e.stopPropagation();
+    commitCropBox();
+  });
+  dom.cropCancelFloat.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setCropOpen(false);
+  });
+
+  function commitCropBox() {
+    state.appliedCrop = { ...state.cropRect };
+    setCropOpen(false);
+    prepareAndTraceAll(true);
+  }
+
+  dom.cropResetBtn.addEventListener('click', () => {
+    state.appliedCrop = null;
+    state.cropRect = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+    if (state.cropOpen) setCropOpen(false);
+    prepareAndTraceAll(true);
+    toast('क्रॉप रीसेट हो गया ↩️');
+  });
+
+  function positionCropOverlay() {
+    if (!state.cropOpen || !state.rawCanvas) return;
+    const iw = state.rawCanvas.width;
+    const ih = state.rawCanvas.height;
+    const { absScale, tx, ty } = getScreenXform();
+    const r = state.cropRect;
+    dom.cropFrame.style.left = `${tx + r.x * iw * absScale}px`;
+    dom.cropFrame.style.top = `${ty + r.y * ih * absScale}px`;
+    dom.cropFrame.style.width = `${r.w * iw * absScale}px`;
+    dom.cropFrame.style.height = `${r.h * ih * absScale}px`;
+  }
+
+  let cropDragging = null;
+  function startCropDrag(e, dir, el) {
+    if (!state.cropOpen || !state.rawCanvas) return;
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    if (el) el.classList.add('grabbed');
+    const pt = e.touches ? e.touches[0] : e;
+    const { absScale } = getScreenXform();
+    cropDragging = {
+      dir, el,
+      startX: pt.clientX,
+      startY: pt.clientY,
+      dispW: state.rawCanvas.width * absScale,
+      dispH: state.rawCanvas.height * absScale,
+      orig: { ...state.cropRect }
+    };
+  }
+
+  dom.cropFrame.addEventListener('mousedown', (e) => startCropDrag(e, 'move', null));
+  dom.cropFrame.addEventListener('touchstart', (e) => startCropDrag(e, 'move', null), { passive: false });
+  document.querySelectorAll('.crop-handle').forEach((h) => {
+    const dir = h.getAttribute('data-dir');
+    h.addEventListener('mousedown', (e) => startCropDrag(e, dir, h));
+    h.addEventListener('touchstart', (e) => startCropDrag(e, dir, h), { passive: false });
+  });
+
+  function moveCropDrag(e) {
+    if (!cropDragging) return;
+    if (e.cancelable) e.preventDefault();
+    const pt = e.touches ? e.touches[0] : e;
+    const dx = (pt.clientX - cropDragging.startX) / Math.max(1, cropDragging.dispW);
+    const dy = (pt.clientY - cropDragging.startY) / Math.max(1, cropDragging.dispH);
+    const o = cropDragging.orig;
+    const minN = 0.06;
+    let { x, y, w, h } = o;
+    const d = cropDragging.dir;
+
+    if (d === 'move') {
+      x = Math.max(0, Math.min(1 - w, o.x + dx));
+      y = Math.max(0, Math.min(1 - h, o.y + dy));
+    } else {
+      if (d.includes('w')) {
+        const nx = Math.max(0, Math.min(o.x + o.w - minN, o.x + dx));
+        w = (o.x + o.w) - nx;
+        x = nx;
+      }
+      if (d.includes('e')) w = Math.max(minN, Math.min(1 - o.x, o.w + dx));
+      if (d.includes('n')) {
+        const ny = Math.max(0, Math.min(o.y + o.h - minN, o.y + dy));
+        h = (o.y + o.h) - ny;
+        y = ny;
+      }
+      if (d.includes('s')) h = Math.max(minN, Math.min(1 - o.y, o.h + dy));
+    }
+    state.cropRect = { x, y, w, h };
+    positionCropOverlay();
+  }
+
+  function endCropDrag() {
+    if (cropDragging && cropDragging.el) cropDragging.el.classList.remove('grabbed');
+    cropDragging = null;
+  }
+
+  window.addEventListener('mousemove', moveCropDrag);
+  window.addEventListener('touchmove', moveCropDrag, { passive: false });
+  window.addEventListener('mouseup', endCropDrag);
+  window.addEventListener('touchend', endCropDrag);
+
+  dom.rotate90Btn.addEventListener('click', () => {
+    if (!state.rawCanvas) return;
+    const s = state.rawCanvas;
+    const d = document.createElement('canvas');
+    d.width = s.height;
+    d.height = s.width;
+    const ctx = d.getContext('2d');
+    ctx.translate(d.width * 0.5, d.height * 0.5);
+    ctx.rotate(Math.PI * 0.5);
+    ctx.drawImage(s, -s.width * 0.5, -s.height * 0.5);
+    setSourceCanvas(d, false);
+    toast('90° घुमाया गया 🔄');
+  });
+
+  dom.mirrorFlipBtn.addEventListener('click', () => {
+    if (!state.rawCanvas) return;
+    const s = state.rawCanvas;
+    const d = document.createElement('canvas');
+    d.width = s.width;
+    d.height = s.height;
+    const ctx = d.getContext('2d');
+    ctx.translate(d.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(s, 0, 0);
+    setSourceCanvas(d, false);
+    toast('मिरर हो गया 🪞');
+  });
+
+  dom.autoTrimCheck.addEventListener('change', (e) => {
+    state.autoTrim = e.target.checked;
+    prepareAndTraceAll(false);
+  });
+
+  function createSampleYantraCanvas() {
+    const c = document.createElement('canvas');
+    c.width = 960;
+    c.height = 960;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 960, 960);
+    ctx.strokeStyle = '#000000';
+    ctx.fillStyle = '#000000';
+
+    ctx.lineWidth = 8;
+    ctx.strokeRect(82, 82, 796, 796);
+    ctx.lineWidth = 3.5;
+    ctx.strokeRect(106, 106, 748, 748);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(198, 198, 564, 564);
+    ctx.strokeRect(216, 216, 528, 528);
+
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(480, 480, 238, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(480, 480, 194, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let i = 0; i < 16; i++) {
+      const a0 = (i * Math.PI * 2) / 16;
+      const a1 = ((i + 0.5) * Math.PI * 2) / 16;
+      const a2 = ((i + 1) * Math.PI * 2) / 16;
+      ctx.beginPath();
+      ctx.moveTo(480 + Math.cos(a0) * 194, 480 + Math.sin(a0) * 194);
+      ctx.quadraticCurveTo(480 + Math.cos(a1) * 248, 480 + Math.sin(a1) * 248, 480 + Math.cos(a2) * 194, 480 + Math.sin(a2) * 194);
+      ctx.stroke();
+    }
+
+    [182, 132, 84].forEach((r) => {
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      for (let k = 0; k < 3; k++) {
+        const ang = -Math.PI / 2 + (k * Math.PI * 2) / 3;
+        const px = 480 + Math.cos(ang) * r;
+        const py = 480 + Math.sin(ang) * r;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let k = 0; k < 3; k++) {
+        const ang = Math.PI / 2 + (k * Math.PI * 2) / 3;
+        const px = 480 + Math.cos(ang) * r;
+        const py = 480 + Math.sin(ang) * r;
+        if (k === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    });
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 33px "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+    ctx.fillText('॥ श्री ब्रह्म यंत्र ॥', 480, 168);
+    ctx.font = 'bold 20px "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+    ctx.fillText('ॐ हंस हंसराय विद्महे महाहंसाय धीमहि तन्नो हंसः प्रचोदयात् ॥', 480, 812);
+    ctx.font = 'bold 40px "Noto Sans Devanagari", "Nirmala UI", sans-serif';
+    ctx.fillText('ॐ', 480, 494);
+
+    return c;
+  }
+
+  dom.loadSampleYantraBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.fileName = 'shri-brahma-yantra';
+    setSourceCanvas(createSampleYantraCanvas(), false);
+  });
+
+  // AI Yantra / Mantra Inspector
+  dom.aiInspectYantraBtn.addEventListener('click', async () => {
+    if (!state.ai.apiKey || state.ai.apiKey.trim().length < 5) {
+      toast('पहले टैब 5 (📐 DXF & AI) में अपनी API Key सेव करें →');
+      switchTab('tab5');
+      setTimeout(() => dom.aiKeyInput.focus(), 120);
+      return;
+    }
+
+    const src = state.activeCanvas || state.rawCanvas;
+    if (!src) return;
+
+    showProgressPill(true, 'AI यंत्र एवं मंत्र पढ़ रहा है...');
+    try {
+      const dataUrl = src.toDataURL('image/png');
+      const prompt = 'आप एक विशेषज्ञ संस्कृत, देवनागरी लिपि और वैदिक यंत्र-तंत्र-मंत्र निरीक्षक हैं। इस यंत्र/डिज़ाइन इमेज को ध्यान से पढ़ें और हिंदी में एक साफ़, संरचित निरीक्षण रिपोर्ट दें:\n1. शीर्षक एवं मुख्य मंत्र (हर संस्कृत/हिंदी पंक्ति को ठीक वैसा ही लिखें जैसा इमेज में दिख रहा है)।\n2. अंदर के बीजाक्षर और अंक (यदि कोई अंक तालिका या बीजाक्षर हैं तो क्रम से लिखें)।\n3. वर्तनी एवं मात्रा जांच (Spelling & Matra Check): बताएं कि कौन-सी मात्राएं (ि, ी, े, ै, ो, ौ) या अनुस्वार (ं) बिल्कुल सही हैं, और क्या कोई अक्षर धुंधला, टूटा हुआ या गलत लिखा है जिसे लेजर एनग्रेविंग से पहले सुधारना ज़रूरी है।';
+      const report = await callVisionReader(dataUrl, prompt);
+      dom.aiReportText.value = report;
+      dom.aiReportBox.classList.remove('hidden');
+      showProgressPill(false);
+      toast('यंत्र एवं मंत्र निरीक्षण पूरा हो गया ✅');
+    } catch (err) {
+      showProgressPill(false);
+      toast(`AI निरीक्षण त्रुटि: ${err.message || 'विफल'}`);
+    }
+  });
+
+  dom.copyReportBtn.addEventListener('click', () => {
+    copyTextRobust(dom.aiReportText.value);
+    toast('रिपोर्ट कॉपी हो गई 📋');
+  });
+
+  // ==================== TAB 2: USER-ONLY REFERENCE GALLERY (INDEXEDDB) ====================
+  async function loadUserReferencesFromDB() {
+    const items = await idbGetAll(IDB_STORE_REFS);
+    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    state.userRefs = items;
+    state.selectedRefId = items.length ? items[0].id : null;
+    renderUserRefGallery();
+  }
+
+  function renderUserRefGallery() {
+    const count = state.userRefs.length;
+    dom.refCountChip.textContent = `${count} सेव`;
+
+    if (count === 0) {
+      dom.emptyRefState.classList.remove('hidden');
+      dom.userRefGrid.classList.add('hidden');
+      dom.userRefGrid.innerHTML = '';
+      dom.selectedRefLabel.textContent = 'कोई रेफ़रेंस डिज़ाइन चुनी नहीं गई है';
+      return;
+    }
+
+    dom.emptyRefState.classList.add('hidden');
+    dom.userRefGrid.classList.remove('hidden');
+
+    if (!state.userRefs.some((r) => r.id === state.selectedRefId)) {
+      state.selectedRefId = state.userRefs[0].id;
+    }
+
+    dom.userRefGrid.innerHTML = state.userRefs.map((r) => {
+      const active = r.id === state.selectedRefId ? 'selected' : '';
+      return `
+        <div class="ref-card ${active}" data-refid="${r.id}">
+          <button type="button" class="ref-del-btn" data-delid="${r.id}" title="हटाएं">✕</button>
+          <img src="${r.dataUrl}" alt="${r.title}" class="ref-thumb" />
+          <div style="font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center">${r.title}</div>
+        </div>
+      `;
+    }).join('');
+
+    const cur = state.userRefs.find((r) => r.id === state.selectedRefId);
+    dom.selectedRefLabel.textContent = cur ? `चुनी हुई रेफ़रेंस: ${cur.title}` : 'कोई रेफ़रेंस डिज़ाइन चुनी नहीं गई है';
+
+    document.querySelectorAll('.ref-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.ref-del-btn')) return;
+        const id = card.getAttribute('data-refid');
+        state.selectedRefId = id;
+        renderUserRefGallery();
+        const item = state.userRefs.find((r) => r.id === id);
+        if (item) {
+          loadDataUrlIntoWorkspace(item.dataUrl, item.title);
+          toast(`रेफ़रेंस लोड हुई: ${item.title}`);
+        }
+      });
+    });
+
+    document.querySelectorAll('.ref-del-btn').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const delId = btn.getAttribute('data-delid');
+        state.userRefs = state.userRefs.filter((r) => r.id !== delId);
+        if (state.selectedRefId === delId) {
+          state.selectedRefId = state.userRefs.length ? state.userRefs[0].id : null;
+        }
+        renderUserRefGallery();
+        await idbDelete(IDB_STORE_REFS, delId);
+        toast('रेफ़रेंस डिज़ाइन हटा दी गई');
+      });
+    });
+  }
+
+  function loadDataUrlIntoWorkspace(dataUrl, title) {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0);
+      state.fileName = (title || 'reference').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '-');
+      setSourceCanvas(c, true);
+    };
+    img.src = dataUrl;
+  }
+
+  dom.uploadSaveRefBtn.addEventListener('click', () => {
+    dom.userRefPhotoInput.value = '';
+    dom.userRefPhotoInput.click();
+  });
+
+  dom.userRefPhotoInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = async () => {
+        const sc = Math.min(1, 1000 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * sc);
+        c.height = Math.round(img.height * sc);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+
+        const customName = (dom.refTitleInput.value || '').trim();
+        const label = (customName || file.name.replace(/\.[^/.]+$/, '')).slice(0, 30);
+        const dataUrl = c.toDataURL('image/png');
+        const id = 'uref-' + Date.now();
+        const rec = { id, title: label, dataUrl, createdAt: Date.now() };
+
+        state.userRefs.unshift(rec);
+        state.selectedRefId = id;
+        dom.refTitleInput.value = '';
+        renderUserRefGallery();
+        await idbPut(IDB_STORE_REFS, rec);
+        loadDataUrlIntoWorkspace(dataUrl, label);
+        toast(`"${label}" सेव हो गई ✅`);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  dom.saveCurrentToRefBtn.addEventListener('click', async () => {
+    const src = state.activeCanvas || state.rawCanvas;
+    if (!src) return;
+    const sc = Math.min(1, 1000 / Math.max(src.width, src.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(src.width * sc);
+    c.height = Math.round(src.height * sc);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+
+    const label = ((dom.customerNameInput.value || '').trim() || state.fileName || 'Saved Design').slice(0, 30);
+    const dataUrl = c.toDataURL('image/png');
+    const id = 'uref-' + Date.now();
+    const rec = { id, title: label, dataUrl, createdAt: Date.now() };
+
+    state.userRefs.unshift(rec);
+    state.selectedRefId = id;
+    renderUserRefGallery();
+    await idbPut(IDB_STORE_REFS, rec);
+    toast(`"${label}" आपकी लाइब्रेरी में सेव हो गई 💾`);
+  });
+
+  dom.exportRefBackupBtn.addEventListener('click', () => {
+    if (!state.userRefs.length) {
+      toast('बैकअप के लिए पहले कोई रेफ़रेंस डिज़ाइन सेव करें');
+      return;
+    }
+    const jsonStr = JSON.stringify(state.userRefs, null, 2);
+    const dataUri = `data:application/octet-stream;base64,${encodeUtf8ToBase64(jsonStr)}`;
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    triggerWebViewDownload(dataUri, blob, 'MB_Laser_Creation_References.json');
+    toast('रेफ़रेंस बैकअप डाउनलोड हुआ 💾');
+  });
+
+  dom.importRefBackupBtn.addEventListener('click', () => {
+    dom.refBackupJsonInput.value = '';
+    dom.refBackupJsonInput.click();
+  });
+
+  dom.refBackupJsonInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const arr = JSON.parse(ev.target.result);
+        if (Array.isArray(arr)) {
+          state.userRefs = arr;
+          state.selectedRefId = arr.length ? arr[0].id : null;
+          renderUserRefGallery();
+          for (let i = 0; i < arr.length; i++) await idbPut(IDB_STORE_REFS, arr[i]);
+          toast(`${arr.length} रेफ़रेंस लोड हो गईं ✅`);
+        }
+      } catch (err) {
+        toast('सही JSON बैकअप फ़ाइल चुनें');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  dom.genNameFromRefBtn.addEventListener('click', async () => {
+    const ref = state.userRefs.find((r) => r.id === state.selectedRefId);
+    if (!ref) {
+      toast('पहले अपनी कोई रेफ़रेंस फ़ोटो अपलोड करके चुनें');
+      return;
+    }
+    const newName = (dom.customerNameInput.value || '').trim();
+    if (!newName) {
+      toast('कृपया नया ग्राहक नाम लिखें (जैसे: Sharad)');
+      return;
+    }
+    if (!state.ai.apiKey || state.ai.apiKey.trim().length < 5) {
+      toast('पहले टैब 5 (📐 DXF & AI) में अपनी API Key सेव करें →');
+      switchTab('tab5');
+      setTimeout(() => dom.aiKeyInput.focus(), 120);
+      return;
+    }
+
+    const extra = (dom.nameStyleNoteInput.value || '').trim();
+    const prompt = `Create a pure black-and-white 2D hollow laser-cut jewelry name pendant line art on a solid pure white (#FFFFFF) background with the exact name "${newName}". Replicate the EXACT SAME calligraphy lettering style, hollow double-line outline thickness, jump-ring bail loop (kunda), ribbon, and ornamental motifs shown in the attached reference image. Keep all letters and ornaments welded together with crisp closed black outlines only, zero gray shading, and zero background texture.${extra ? ' Extra instruction: ' + extra : ''}`;
+
+    showProgressPill(true, `AI "${newName}" बना रहा है...`);
+    try {
+      const outDataUrl = await callImageAdapter(ref.dataUrl, prompt);
+      loadDataUrlIntoWorkspace(outDataUrl, newName);
+      showProgressPill(false);
+      toast(`"${newName}" हूबहू पैटर्न व DXF में तैयार है ✨`);
+    } catch (err) {
+      showProgressPill(false);
+      toast(`AI त्रुटि: ${err.message || 'विफल'}`);
+    }
+  });
+
+  // ==================== TAB 3: OUTPUT TOOLS & ISOLATED CURVE EDITOR ====================
+  function setCanvasTool(toolName) {
+    state.tool = toolName;
+    document.querySelectorAll('.out-tool-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-tool') === toolName);
+    });
+    dom.mainCanvas.classList.remove('tool-select', 'tool-erase', 'tool-box');
+    dom.eraserControls.classList.add('hidden');
+    dom.curveSelectNav.classList.add('hidden');
+    state.markedDeleteIds.clear();
+    state.cursorWorkPt = null;
+    state.boxSelection = null;
+
+    if (toolName === 'pan') {
+      dom.stageHint.textContent = '👆 पैन / टॉगल मोड';
+    } else if (toolName === 'select') {
+      dom.mainCanvas.classList.add('tool-select');
+      dom.curveSelectNav.classList.remove('hidden');
+      dom.stageHint.textContent = '🎯 किसी एक कर्व पर टैप करें';
+      toast('🎯 कर्व चुनें — जिस कर्व को सुधारना है उस पर टैप करें');
+    } else if (toolName === 'erase') {
+      dom.mainCanvas.classList.add('tool-erase');
+      dom.eraserControls.classList.remove('hidden');
+      dom.stageHint.textContent = '🧹 इरेज़र ब्रश सक्रिय';
+    } else if (toolName === 'box') {
+      dom.mainCanvas.classList.add('tool-box');
+      dom.stageHint.textContent = '⬜ बॉक्स डिलीट सक्रिय';
+    }
+    invalidateStage();
+  }
+
+  document.querySelectorAll('.out-tool-btn').forEach((btn) => {
+    btn.addEventListener('click', () => setCanvasTool(btn.getAttribute('data-tool')));
+  });
+
+  function rawToWork(rawX, rawY) {
+    let lx = rawX;
+    if (state.viewMode === 'dual') {
+      if (rawX < viewW * 0.5) return null;
+      lx = rawX - viewW * 0.5;
+    } else if (state.viewMode === 'split') {
+      if (rawX < viewW * state.splitRatio) return null;
+    }
+    const { tx, ty } = getScreenXform();
+    const kScale = getWorkScreenScale();
+    return { x: (lx - tx) / kScale, y: (rawY - ty) / kScale };
+  }
+
+  function findNearestContour(wp) {
+    if (!wp || !state.contours.length) return null;
+    const tol = Math.max(8, 22 / getWorkScreenScale());
+    let best = null;
+    let bestDist = tol;
+
+    for (let i = 0; i < state.contours.length; i++) {
+      const c = state.contours[i];
+      if (
+        wp.x < c.bbox.minX - tol || wp.x > c.bbox.maxX + tol ||
+        wp.y < c.bbox.minY - tol || wp.y > c.bbox.maxY + tol
+      ) continue;
+      const pts = c.points;
+      for (let j = 0; j < pts.length; j++) {
+        const d = perpDist(wp, pts[j], pts[(j + 1) % pts.length]);
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      }
+    }
+    if (!best) {
+      let smallest = Infinity;
+      for (let i = 0; i < state.contours.length; i++) {
+        const c = state.contours[i];
+        if (c.area < smallest && pointInPolygon(wp, c.points)) {
+          smallest = c.area;
+          best = c;
+        }
+      }
+    }
+    return best;
+  }
+
+  function selectCurveAtRaw(rawX, rawY) {
+    const wp = rawToWork(rawX, rawY);
+    const hit = findNearestContour(wp);
+    state.selectedId = hit ? hit.id : null;
+    syncIsolatedCurveCard();
+    invalidateStage();
+    if (hit) switchTab('tab3');
+  }
+
+  function toggleCurveRoleAtRaw(rawX, rawY) {
+    if (state.cropOpen) return;
+    const wp = rawToWork(rawX, rawY);
+    const hit = findNearestContour(wp);
+    if (!hit) return;
+    hit.role = hit.role === 'CUT' ? 'ENGRAVE' : 'CUT';
+    pushUndoState();
+    refreshCounters();
+    rebuildVecCache();
+    invalidateStage();
+    toast(hit.role === 'CUT' ? '🔴 कर्व CUT में बदला गया' : '🔵 कर्व ENGRAVE में बदला गया');
+  }
+
+  function cycleCurveSelection(delta) {
+    if (!state.contours.length) return;
+    let idx = 0;
+    if (state.selectedId !== null) {
+      const cur = state.contours.findIndex((c) => c.id === state.selectedId);
+      if (cur !== -1) idx = (cur + delta + state.contours.length) % state.contours.length;
+    }
+    state.selectedId = state.contours[idx].id;
+    syncIsolatedCurveCard();
+    invalidateStage();
+  }
+
+  dom.prevCurveBtn.addEventListener('click', () => cycleCurveSelection(-1));
+  dom.nextCurveBtn.addEventListener('click', () => cycleCurveSelection(1));
+
+  function syncIsolatedCurveCard() {
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel) {
+      state.selectedId = null;
+      dom.isolatedCurveCard.classList.add('hidden');
+      return;
+    }
+    dom.isolatedCurveCard.classList.remove('hidden');
+    dom.selCurveInfo.textContent = `लेयर: ${sel.role} • ${sel.points.length} नोड्स • सफ़ेद नोड्स खींचें`;
+    state.localThresh = state.threshold;
+    SLIDER_SPECS.localThresh.set(state.localThresh);
+    syncSliderVisual('localThresh');
+  }
+
+  dom.clearSelCurveBtn.addEventListener('click', () => {
+    state.selectedId = null;
+    syncIsolatedCurveCard();
+    invalidateStage();
+  });
+
+  dom.smoothOneCurveBtn.addEventListener('click', () => {
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel) return;
+    if (sel.points.length < 3000) {
+      sel.points = angleLockedChaikin(sel.points, 108);
+      sel.bbox = calcBBox(sel.points);
+      sel.area = Math.abs(calcSignedArea(sel.points));
+      pushUndoState();
+      rebuildVecCache();
+      syncIsolatedCurveCard();
+      invalidateStage();
+      toast('✨ चुना हुआ कर्व स्मूथ हो गया');
+    }
+  });
+
+  dom.sharpenOneCurveBtn.addEventListener('click', () => {
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel) return;
+    const simp = simplifyClosedRDP(sel.points, 1.3);
+    if (simp.length >= 3) {
+      sel.points = simp;
+      sel.bbox = calcBBox(sel.points);
+      sel.area = Math.abs(calcSignedArea(sel.points));
+      pushUndoState();
+      rebuildVecCache();
+      syncIsolatedCurveCard();
+      invalidateStage();
+      toast('📐 चुने हुए कर्व के कोने सीधे हो गए');
+    }
+  });
+
+  dom.retraceLocalBoxBtn.addEventListener('click', async () => {
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel || !state.grayBuf) return;
+
+    const pad = 10;
+    const rx1 = Math.max(0, Math.floor(sel.bbox.minX - pad));
+    const ry1 = Math.max(0, Math.floor(sel.bbox.minY - pad));
+    const rx2 = Math.min(state.workW - 1, Math.ceil(sel.bbox.maxX + pad));
+    const ry2 = Math.min(state.workH - 1, Math.ceil(sel.bbox.maxY + pad));
+    const rw = rx2 - rx1 + 1;
+    const rh = ry2 - ry1 + 1;
+    if (rw < 4 || rh < 4) return;
+
+    const localT = state.localThresh;
+    const subGray = new Uint8Array(rw * rh);
+    const subBin = new Uint8Array(rw * rh);
+    for (let y = 0; y < rh; y++) {
+      const sRow = (ry1 + y) * state.workW;
+      const dRow = y * rw;
+      for (let x = 0; x < rw; x++) {
+        const v = state.grayBuf[sRow + rx1 + x];
+        subGray[dRow + x] = v;
+        subBin[dRow + x] = v < localT ? 1 : 0;
+      }
+    }
+
+    const clean = state.dustFilter > 0 ? despeckleDust(subBin, rw, rh, state.dustFilter) : subBin;
+    const loops = await subPixelLoopsAsync(subGray, clean, rw, rh, localT, state.jobToken);
+    if (!loops) return;
+
+    const minAngleDeg = (state.cornerLock / 100) * 112;
+    const replacements = [];
+
+    for (let i = 0; i < loops.length; i++) {
+      let poly = simplifyClosedRDP(loops[i], 0.35);
+      if (poly.length < 3) continue;
+      for (let p = 0; p < state.smoothPasses; p++) {
+        if (poly.length > 2600) break;
+        poly = angleLockedChaikin(poly, minAngleDeg);
+      }
+      let touchesEdge = false;
+      for (let k = 0; k < poly.length; k++) {
+        if (poly[k].x <= 0.6 || poly[k].y <= 0.6 || poly[k].x >= rw - 1.6 || poly[k].y >= rh - 1.6) {
+          touchesEdge = true;
+        }
+        poly[k].x += rx1;
+        poly[k].y += ry1;
+      }
+      if (!touchesEdge && poly.length >= 3 && calcPerim(poly) >= 3.0) {
+        replacements.push({
+          id: state.nextId++,
+          points: poly,
+          area: Math.abs(calcSignedArea(poly)),
+          role: sel.role,
+          bbox: calcBBox(poly)
+        });
+      }
+    }
+
+    if (!replacements.length) {
+      toast(`थ्रेशोल्ड ${localT} पर इस हिस्से में कर्व नहीं मिला — मान बढ़ाएं`);
+      return;
+    }
+
+    state.contours = state.contours.filter((c) => c.id !== sel.id);
+    for (let i = 0; i < replacements.length; i++) state.contours.push(replacements[i]);
+    state.selectedId = replacements[0].id;
+
+    pushUndoState();
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    invalidateStage();
+    toast(`🔍 सिर्फ़ चुना हुआ हिस्सा (Threshold ${localT}) री-ट्रेस हो गया ✅`);
+  });
+
+  dom.toggleOneRoleBtn.addEventListener('click', () => {
+    const sel = state.contours.find((c) => c.id === state.selectedId);
+    if (!sel) return;
+    sel.role = sel.role === 'CUT' ? 'ENGRAVE' : 'CUT';
+    pushUndoState();
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    invalidateStage();
+    toast(sel.role === 'CUT' ? '🔴 CUT लेयर में बदला गया' : '🔵 ENGRAVE लेयर में बदला गया');
+  });
+
+  dom.deleteOneCurveBtn.addEventListener('click', () => {
+    if (state.selectedId === null) return;
+    state.contours = state.contours.filter((c) => c.id !== state.selectedId);
+    state.selectedId = null;
+    pushUndoState();
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    invalidateStage();
+    toast('🗑️ चुना हुआ कर्व हटा दिया गया');
+  });
+
+  function markEraserHits(wp) {
+    const rWork = state.eraserRadius / getWorkScreenScale();
+    for (let i = 0; i < state.contours.length; i++) {
+      const c = state.contours[i];
+      if (state.markedDeleteIds.has(c.id)) continue;
+      if (
+        wp.x < c.bbox.minX - rWork || wp.x > c.bbox.maxX + rWork ||
+        wp.y < c.bbox.minY - rWork || wp.y > c.bbox.maxY + rWork
+      ) continue;
+      const pts = c.points;
+      for (let j = 0; j < pts.length; j++) {
+        if (perpDist(wp, pts[j], pts[(j + 1) % pts.length]) <= rWork) {
+          state.markedDeleteIds.add(c.id);
+          break;
+        }
+      }
+    }
+  }
+
+  function markBoxHits(box) {
+    state.markedDeleteIds.clear();
+    const minX = Math.min(box.x1, box.x2);
+    const maxX = Math.max(box.x1, box.x2);
+    const minY = Math.min(box.y1, box.y2);
+    const maxY = Math.max(box.y1, box.y2);
+    for (let i = 0; i < state.contours.length; i++) {
+      const c = state.contours[i];
+      if (c.bbox.maxX < minX || c.bbox.minX > maxX || c.bbox.maxY < minY || c.bbox.minY > maxY) continue;
+      const pts = c.points;
+      for (let j = 0; j < pts.length; j++) {
+        if (pts[j].x >= minX && pts[j].x <= maxX && pts[j].y >= minY && pts[j].y <= maxY) {
+          state.markedDeleteIds.add(c.id);
+          break;
+        }
+      }
+    }
+  }
+
+  function commitMarkedDeletes() {
+    if (!state.markedDeleteIds.size) return;
+    const n = state.markedDeleteIds.size;
+    state.contours = state.contours.filter((c) => !state.markedDeleteIds.has(c.id));
+    if (state.markedDeleteIds.has(state.selectedId)) state.selectedId = null;
+    state.markedDeleteIds.clear();
+    pushUndoState();
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    invalidateStage();
+    toast(`🧹 ${n} फ़ालतू कर्व हटा दिए गए`);
+  }
+
+  // Undo / Redo Stack
+  function cloneContours(list) {
+    return list.map((c) => ({
+      id: c.id,
+      role: c.role,
+      area: c.area,
+      bbox: { ...c.bbox },
+      points: c.points.map((p) => ({ x: p.x, y: p.y }))
+    }));
+  }
+
+  function pushUndoState() {
+    const snap = cloneContours(state.contours);
+    if (state.historyIdx < state.history.length - 1) {
+      state.history = state.history.slice(0, state.historyIdx + 1);
+    }
+    state.history.push(snap);
+    if (state.history.length > 30) state.history.shift();
+    state.historyIdx = state.history.length - 1;
+    updateUndoRedoBtns();
+  }
+
+  function updateUndoRedoBtns() {
+    dom.undoBtn.disabled = state.historyIdx <= 0;
+    dom.redoBtn.disabled = state.historyIdx >= state.history.length - 1;
+  }
+
+  dom.undoBtn.addEventListener('click', () => {
+    if (state.historyIdx <= 0) return;
+    state.historyIdx--;
+    state.contours = cloneContours(state.history[state.historyIdx]);
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    updateUndoRedoBtns();
+    invalidateStage();
+    toast('Undo ↩️');
+  });
+
+  dom.redoBtn.addEventListener('click', () => {
+    if (state.historyIdx >= state.history.length - 1) return;
+    state.historyIdx++;
+    state.contours = cloneContours(state.history[state.historyIdx]);
+    refreshCounters();
+    rebuildVecCache();
+    syncIsolatedCurveCard();
+    updateUndoRedoBtns();
+    invalidateStage();
+    toast('Redo ↪️');
+  });
+
+  dom.autoResetSlidersBtn.addEventListener('click', () => {
+    if (!state.rawCanvas) return;
+    prepareAndTraceAll(true);
+  });
+
+  dom.invertCheck.addEventListener('change', (e) => {
+    state.invert = e.target.checked;
+    prepareAndTraceAll(false);
+  });
+
+  dom.autoSplitLayerCheck.addEventListener('change', (e) => {
+    state.autoSplitLayer = e.target.checked;
+    scheduleAsyncRetrace(false);
+  });
+
+  // ==================== ASYNCHRONOUS NON-BLOCKING ZERO-HANG VECTOR ENGINE ====================
+  let retraceDebounceTimer = null;
+  function scheduleAsyncRetrace(resetCamAndHist) {
+    clearTimeout(retraceDebounceTimer);
+    retraceDebounceTimer = setTimeout(() => {
+      const token = ++state.jobToken;
+      runVectorExtractionAsync(resetCamAndHist, token);
+    }, 45);
+  }
+
+  async function prepareAndTraceAll(notify) {
+    if (!state.rawCanvas) return;
+    const token = ++state.jobToken;
+    let src = state.rawCanvas;
+
+    if (state.appliedCrop) {
+      const r = state.appliedCrop;
+      const sx = Math.round(r.x * src.width);
+      const sy = Math.round(r.y * src.height);
+      const sw = Math.max(16, Math.round(r.w * src.width));
+      const sh = Math.max(16, Math.round(r.h * src.height));
+      const c = document.createElement('canvas');
+      c.width = sw;
+      c.height = sh;
+      c.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+      src = c;
+    }
+
+    if (state.autoTrim) {
+      src = trimWhiteMargin(src);
+    }
+
+    state.activeCanvas = src;
+    if (state.ratioLocked) {
+      state.mmH = Number((state.mmW * (src.height / src.width)).toFixed(2));
+      dom.mmHeightInput.value = state.mmH;
+    }
+
+    showProgressPill(true, 'स्मार्ट HD ट्रेसिंग चल रही है...');
+    await nextFrame();
+    if (token !== state.jobToken) return;
+
+    const ok = await buildSharpenedGrayscaleAsync(src, true, token);
+    if (!ok || token !== state.jobToken) return;
+
+    await runVectorExtractionAsync(true, token);
+    if (token !== state.jobToken) return;
+
+    showProgressPill(false);
+    if (notify) toast('सटीक वेक्टर आउटपुट तैयार है ✨');
+  }
+
+  function trimWhiteMargin(src) {
+    const w = src.width, h = src.height;
+    const data = src.getContext('2d').getImageData(0, 0, w, h).data;
+    let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        if (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2] < 240) {
+          found = true;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (!found) return src;
+    const pad = Math.max(8, Math.round(Math.max(w, h) * 0.02));
+    minX = Math.max(0, minX - pad);
+    minY = Math.max(0, minY - pad);
+    maxX = Math.min(w - 1, maxX + pad);
+    maxY = Math.min(h - 1, maxY + pad);
+    const out = document.createElement('canvas');
+    out.width = maxX - minX + 1;
+    out.height = maxY - minY + 1;
+    out.getContext('2d').drawImage(src, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+    return out;
+  }
+
+  // Smart Resolution Scaling: 1350px Yantra, 1000px Photo, 1100px Logo (Zero-Hang on Mobile WebView)
+  async function buildSharpenedGrayscaleAsync(src, autoDetect, token) {
+    const maxDimMap = {
+      yantra: 1350,
+      photo: 1000,
+      logo: 1100,
+      auto: 1250
+    };
+    const targetMax = maxDimMap[state.traceMode] || 1350;
+    const longest = Math.max(src.width, src.height);
+    const scaleFactor = longest < 750 ? Math.min(1.6, targetMax / longest) : (longest > targetMax ? targetMax / longest : 1.0);
+    const w = Math.max(32, Math.round(src.width * scaleFactor));
+    const h = Math.max(32, Math.round(src.height * scaleFactor));
+
+    state.origCache.width = w;
+    state.origCache.height = h;
+    const oCtx = state.origCache.getContext('2d');
+    oCtx.imageSmoothingEnabled = true;
+    oCtx.imageSmoothingQuality = 'high';
+    oCtx.fillStyle = '#ffffff';
+    oCtx.fillRect(0, 0, w, h);
+    oCtx.drawImage(src, 0, 0, w, h);
+
+    const rgba = oCtx.getImageData(0, 0, w, h).data;
+    const rawLum = new Uint8Array(w * h);
+    let midToneCount = 0;
+
+    for (let y = 0; y < h; y++) {
+      if ((y & 255) === 255) {
+        await nextFrame();
+        if (token !== state.jobToken) return false;
+      }
+      const rowOff = y * w;
+      for (let x = 0; x < w; x++) {
+        const p = rowOff + x;
+        const i = p << 2;
+        const lum = (0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]) | 0;
+        const val = state.invert ? (255 - lum) : lum;
+        rawLum[p] = val;
+        if (val > 45 && val < 210) midToneCount++;
+      }
+    }
+
+    if (autoDetect && state.traceMode === 'auto') {
+      const midRatio = midToneCount / rawLum.length;
+      const chosen = midRatio > 0.24 ? MODE_META.photo : MODE_META.yantra;
+      state.localContrast = chosen.contrast;
+      state.cornerLock = chosen.corner;
+      state.smoothPasses = chosen.smooth;
+      state.dustFilter = chosen.dust;
+    }
+
+    const blur = fastBlur3x3(rawLum, w, h);
+    const sharpAmount = state.traceMode === 'photo' ? 0.55 : 0.85;
+    const sharp = new Uint8Array(w * h);
+    for (let i = 0; i < rawLum.length; i++) {
+      const v = rawLum[i] + sharpAmount * (rawLum[i] - blur[i]);
+      sharp[i] = v < 0 ? 0 : (v > 255 ? 255 : (v | 0));
+    }
+
+    state.workW = w;
+    state.workH = h;
+    state.grayBuf = sharp;
+    state.integralBuf = makeIntegral(sharp, w, h);
+
+    if (autoDetect) {
+      const hist = new Int32Array(256);
+      for (let i = 0; i < sharp.length; i++) hist[sharp[i]]++;
+      let total = 0;
+      for (let t = 0; t < 256; t++) total += t * hist[t];
+      let sumB = 0, wB = 0, maxVar = 0, otsu = 155;
+      for (let t = 0; t < 256; t++) {
+        wB += hist[t];
+        if (wB === 0) continue;
+        const wF = sharp.length - wB;
+        if (wF === 0) break;
+        sumB += t * hist[t];
+        const mB = sumB / wB, mF = (total - sumB) / wF;
+        const between = wB * wF * (mB - mF) * (mB - mF);
+        if (between > maxVar) { maxVar = between; otsu = t; }
+      }
+      state.threshold = Math.min(210, Math.max(25, otsu));
+      syncAllSlidersVisual();
+    }
+    return true;
+  }
+
+  function fastBlur3x3(src, w, h) {
+    const tmp = new Uint8Array(w * h);
+    const dst = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const r = y * w;
+      tmp[r] = src[r];
+      tmp[r + w - 1] = src[r + w - 1];
+      for (let x = 1; x < w - 1; x++) {
+        const i = r + x;
+        tmp[i] = (src[i - 1] + (src[i] << 1) + src[i + 1]) >> 2;
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      dst[x] = tmp[x];
+      dst[(h - 1) * w + x] = tmp[(h - 1) * w + x];
+    }
+    for (let y = 1; y < h - 1; y++) {
+      const r = y * w;
+      for (let x = 0; x < w; x++) {
+        const i = r + x;
+        dst[i] = (tmp[i - w] + (tmp[i] << 1) + tmp[i + w]) >> 2;
+      }
+    }
+    return dst;
+  }
+
+  function makeIntegral(gray, w, h) {
+    const iw = w + 1;
+    const integ = new Int32Array(iw * (h + 1));
+    for (let y = 1; y <= h; y++) {
+      let rowSum = 0;
+      const gr = (y - 1) * w, ir = y * iw, pr = (y - 1) * iw;
+      for (let x = 1; x <= w; x++) {
+        rowSum += gray[gr + x - 1];
+        integ[ir + x] = integ[pr + x] + rowSum;
+      }
+    }
+    return integ;
+  }
+
+  async function runVectorExtractionAsync(resetCamAndHist, token) {
+    if (!state.grayBuf) return;
+    showProgressPill(true, 'कर्व निकाला जा रहा है...');
+    const w = state.workW, h = state.workH;
+    const sharp = state.grayBuf;
+    const integ = state.integralBuf;
+    const iw = w + 1;
+    const threshold = state.threshold;
+    const contrastFactor = state.localContrast / 100;
+
+    const rad = 9;
+    const localDelta = 26 - contrastFactor * 15;
+    const upperCap = Math.min(244, threshold + 30);
+
+    let bin = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      if ((y & 255) === 255) {
+        await nextFrame();
+        if (token !== state.jobToken) return;
+      }
+      const y1 = Math.max(0, y - rad), y2 = Math.min(h, y + rad + 1);
+      const r1 = y1 * iw, r2 = y2 * iw, row = y * w;
+      for (let x = 0; x < w; x++) {
+        const x1 = Math.max(0, x - rad), x2 = Math.min(w, x + rad + 1);
+        const s = sharp[row + x];
+        if (s < threshold) {
+          bin[row + x] = 1;
+        } else if (contrastFactor > 0.02 && threshold > 0 && s < upperCap) {
+          const area = (x2 - x1) * (y2 - y1);
+          const mean = (integ[r2 + x2] - integ[r1 + x2] - integ[r2 + x1] + integ[r1 + x1]) / area;
+          bin[row + x] = (s < mean - localDelta) ? 1 : 0;
+        } else {
+          bin[row + x] = 0;
+        }
+      }
+    }
+
+    if (state.dustFilter > 0) {
+      bin = despeckleDust(bin, w, h, state.dustFilter);
+    }
+
+    const loops = await subPixelLoopsAsync(sharp, bin, w, h, threshold, token);
+    if (!loops || token !== state.jobToken) return;
+
+    const minAngleDeg = (state.cornerLock / 100) * 112;
+    const rdpEps = state.traceMode === 'yantra' ? 0.30 : 0.42;
+    const minPerim = state.traceMode === 'yantra' ? 2.4 : Math.max(3.5, state.dustFilter);
+    const contours = [];
+
+    for (let i = 0; i < loops.length; i++) {
+      if ((i & 127) === 127) {
+        await nextFrame();
+        if (token !== state.jobToken) return;
+      }
+      let poly = simplifyClosedRDP(loops[i], rdpEps);
+      if (poly.length < 3) continue;
+
+      for (let p = 0; p < state.smoothPasses; p++) {
+        if (poly.length > 2600) break;
+        poly = angleLockedChaikin(poly, minAngleDeg);
+      }
+
+      if (poly.length >= 3 && calcPerim(poly) >= minPerim) {
+        contours.push({
+          id: state.nextId++,
+          points: poly,
+          area: Math.abs(calcSignedArea(poly)),
+          role: 'ENGRAVE',
+          bbox: calcBBox(poly)
+        });
+      }
+    }
+
+    contours.sort((a, b) => b.area - a.area);
+    let gMinX = Infinity, gMinY = Infinity, gMaxX = -Infinity, gMaxY = -Infinity;
+    for (let i = 0; i < contours.length; i++) {
+      const b = contours[i].bbox;
+      if (b.minX < gMinX) gMinX = b.minX;
+      if (b.minY < gMinY) gMinY = b.minY;
+      if (b.maxX > gMaxX) gMaxX = b.maxX;
+      if (b.maxY > gMaxY) gMaxY = b.maxY;
+    }
+    const artArea = Math.max(1, (gMaxX - gMinX) * (gMaxY - gMinY));
+
+    for (let i = 0; i < contours.length; i++) {
+      const cur = contours[i];
+      if (!state.autoSplitLayer) {
+        cur.role = 'ENGRAVE';
+        continue;
+      }
+      const probe = cur.points[0];
+      let hasParent = false;
+      for (let j = i - 1; j >= 0; j--) {
+        const cand = contours[j];
+        if (
+          probe.x >= cand.bbox.minX && probe.x <= cand.bbox.maxX &&
+          probe.y >= cand.bbox.minY && probe.y <= cand.bbox.maxY &&
+          pointInPolygon(probe, cand.points)
+        ) {
+          hasParent = true;
+          break;
+        }
+      }
+      cur.role = (!hasParent && cur.area > artArea * 0.12) ? 'CUT' : 'ENGRAVE';
+    }
+
+    state.contours = contours;
+    state.selectedId = null;
+    state.markedDeleteIds.clear();
+    refreshCounters();
+    syncIsolatedCurveCard();
+
+    if (resetCamAndHist) {
+      state.history = [];
+      state.historyIdx = -1;
+      pushUndoState();
+    }
+
+    rebuildVecCache();
+    showProgressPill(false);
+    if (resetCamAndHist) resetCameraToFit(false);
+    else invalidateStage();
+  }
+
+  function refreshCounters() {
+    let cut = 0, eng = 0;
+    for (let i = 0; i < state.contours.length; i++) {
+      if (state.contours[i].role === 'CUT') cut++;
+      else eng++;
+    }
+    state.cutCount = cut;
+    state.engCount = eng;
+    dom.cutCountChip.textContent = `🔴 CUT: ${cut}`;
+    dom.engCountChip.textContent = `🔵 ENGRAVE: ${eng}`;
+    dom.expCutStat.textContent = `${cut} कर्व`;
+    dom.expEngStat.textContent = `${eng} कर्व`;
+  }
+
+  // Offscreen vector preview cache capped at 1400px for 120fps touch responsiveness
+  function rebuildVecCache() {
+    const cap = 1400;
+    const sc = Math.min(1, cap / Math.max(1, state.workW, state.workH));
+    const cw = Math.max(32, Math.round(state.workW * sc));
+    const ch = Math.max(32, Math.round(state.workH * sc));
+    const c = state.vecCache;
+    c.width = cw;
+    c.height = ch;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cw, ch);
+
+    ctx.save();
+    ctx.scale(sc, sc);
+    const sw = Math.max(1.25, state.workW / 720);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = sw;
+    ctx.beginPath();
+    for (let i = 0; i < state.contours.length; i++) {
+      if (state.contours[i].role !== 'ENGRAVE') continue;
+      const p = state.contours[i].points;
+      ctx.moveTo(p[0].x, p[0].y);
+      for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+      ctx.closePath();
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#ff4757';
+    ctx.lineWidth = sw * 1.6;
+    ctx.beginPath();
+    for (let i = 0; i < state.contours.length; i++) {
+      if (state.contours[i].role !== 'CUT') continue;
+      const p = state.contours[i].points;
+      ctx.moveTo(p[0].x, p[0].y);
+      for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+      ctx.closePath();
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // ==================== GEOMETRY & ASYNC SUB-PIXEL MARCHING SQUARES ====================
+  function despeckleDust(bin, w, h, minPx) {
+    const vis = new Uint8Array(w * h);
+    const out = new Uint8Array(bin);
+    const q = new Int32Array(w * h);
+    for (let i = 0; i < bin.length; i++) {
+      if (bin[i] === 1 && !vis[i]) {
+        let hd = 0, tl = 0;
+        q[tl++] = i;
+        vis[i] = 1;
+        while (hd < tl) {
+          const cur = q[hd++];
+          const cx = cur % w, cy = (cur / w) | 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            const ny = cy + dy;
+            if (ny < 0 || ny >= h) continue;
+            const nr = ny * w;
+            for (let dx = -1; dx <= 1; dx++) {
+              const nx = cx + dx;
+              if (nx < 0 || nx >= w) continue;
+              const ni = nr + nx;
+              if (bin[ni] === 1 && !vis[ni]) {
+                vis[ni] = 1;
+                q[tl++] = ni;
+              }
+            }
+          }
+        }
+        if (tl < minPx) {
+          for (let k = 0; k < tl; k++) out[q[k]] = 0;
+        }
+      }
+    }
+    return out;
+  }
+
+  async function subPixelLoopsAsync(sharp, bin, w, h, iso, token) {
+    const pw = w + 2, ph = h + 2;
+    const grid = new Uint8Array(pw * ph);
+    const field = new Float32Array(pw * ph);
+    field.fill(120);
+
+    for (let y = 0; y < h; y++) {
+      const sr = y * w, dr = (y + 1) * pw + 1;
+      for (let x = 0; x < w; x++) {
+        const inside = bin[sr + x] === 1;
+        grid[dr + x] = inside ? 1 : 0;
+        const diff = sharp[sr + x] - iso;
+        if (inside) field[dr + x] = diff < -1 ? diff : -Math.max(4, Math.abs(diff));
+        else field[dr + x] = diff > 1 ? diff : Math.max(4, Math.abs(diff));
+      }
+    }
+
+    const cw = pw - 1, ch = ph - 1;
+    const cells = new Uint8Array(cw * ch);
+    for (let y = 0; y < ch; y++) {
+      const r0 = y * pw, r1 = (y + 1) * pw, cr = y * cw;
+      for (let x = 0; x < cw; x++) {
+        cells[cr + x] = (grid[r0 + x] << 3) | (grid[r0 + x + 1] << 2) | (grid[r1 + x + 1] << 1) | grid[r1 + x];
+      }
+    }
+
+    function nextEdge(c, entry) {
+      switch (c) {
+        case 1:  return entry === 3 ? 2 : 3;
+        case 2:  return entry === 2 ? 1 : 2;
+        case 3:  return entry === 3 ? 1 : 3;
+        case 4:  return entry === 1 ? 0 : 1;
+        case 5:  return entry === 0 ? 3 : (entry === 3 ? 0 : (entry === 1 ? 2 : 1));
+        case 6:  return entry === 2 ? 0 : 2;
+        case 7:  return entry === 3 ? 0 : 3;
+        case 8:  return entry === 0 ? 3 : 0;
+        case 9:  return entry === 0 ? 2 : 0;
+        case 10: return entry === 0 ? 1 : (entry === 1 ? 0 : (entry === 2 ? 3 : 2));
+        case 11: return entry === 0 ? 1 : 0;
+        case 12: return entry === 1 ? 3 : 1;
+        case 13: return entry === 1 ? 2 : 1;
+        case 14: return entry === 2 ? 3 : 2;
+        default: return -1;
+      }
+    }
+
+    function interpZero(f0, f1) {
+      const denom = f0 - f1;
+      if (Math.abs(denom) < 1e-4) return 0.5;
+      return Math.max(0.12, Math.min(0.88, f0 / denom));
+    }
+
+    function edgePoint(cx, cy, edge) {
+      const r0 = cy * pw + cx, r1 = (cy + 1) * pw + cx;
+      if (edge === 0) return { x: (cx - 1) + interpZero(field[r0], field[r0 + 1]), y: cy - 1 };
+      if (edge === 1) return { x: cx, y: (cy - 1) + interpZero(field[r0 + 1], field[r1 + 1]) };
+      if (edge === 2) return { x: (cx - 1) + interpZero(field[r1], field[r1 + 1]), y: cy };
+      return { x: cx - 1, y: (cy - 1) + interpZero(field[r0], field[r1]) };
+    }
+
+    const vis = new Uint8Array(cw * ch);
+    const loops = [];
+    for (let sy = 0; sy < ch; sy++) {
+      if ((sy & 255) === 255) {
+        await nextFrame();
+        if (token !== state.jobToken) return null;
+      }
+      for (let sx = 0; sx < cw; sx++) {
+        const sIdx = sy * cw + sx;
+        const sc = cells[sIdx];
+        if (sc === 0 || sc === 15) continue;
+        for (let se = 0; se < 4; se++) {
+          const out = nextEdge(sc, se);
+          if (out === -1 || nextEdge(sc, out) !== se) continue;
+          if (vis[sIdx] & (1 << se)) continue;
+          const poly = [];
+          let cx = sx, cy = sy, entry = se, guard = 0;
+          const maxSteps = cw * ch * 2;
+          while (guard++ < maxSteps) {
+            const idx = cy * cw + cx;
+            const exit = nextEdge(cells[idx], entry);
+            if (exit === -1) break;
+            vis[idx] |= (1 << entry) | (1 << exit);
+            poly.push(edgePoint(cx, cy, exit));
+            if (exit === 0) { cy--; entry = 2; }
+            else if (exit === 1) { cx++; entry = 3; }
+            else if (exit === 2) { cy++; entry = 0; }
+            else { cx--; entry = 1; }
+            if (cx < 0 || cx >= cw || cy < 0 || cy >= ch) break;
+            if (cx === sx && cy === sy && entry === se) break;
+          }
+          if (poly.length >= 3) loops.push(poly);
+        }
+      }
+    }
+    return loops;
+  }
+
+  function perpDist(pt, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const l2 = dx * dx + dy * dy;
+    if (l2 === 0) return Math.hypot(pt.x - a.x, pt.y - a.y);
+    const t = ((pt.x - a.x) * dx + (pt.y - a.y) * dy) / l2;
+    return Math.hypot(pt.x - (a.x + t * dx), pt.y - (a.y + t * dy));
+  }
+
+  function rdpStep(pts, s, e, eps, keep) {
+    let maxD = 0, idx = s;
+    for (let i = s + 1; i < e; i++) {
+      const d = perpDist(pts[i], pts[s], pts[e]);
+      if (d > maxD) { maxD = d; idx = i; }
+    }
+    if (maxD > eps) {
+      keep[idx] = 1;
+      rdpStep(pts, s, idx, eps, keep);
+      rdpStep(pts, idx, e, eps, keep);
+    }
+  }
+
+  function simplifyClosedRDP(pts, eps) {
+    const n = pts.length;
+    if (n <= 4) return pts;
+    const mid = (n / 2) | 0;
+    const keep = new Uint8Array(n);
+    keep[0] = 1;
+    keep[mid] = 1;
+    rdpStep(pts, 0, mid, eps, keep);
+    rdpStep(pts, mid, n - 1, eps, keep);
+    const out = [];
+    for (let i = 0; i < n; i++) if (keep[i]) out.push(pts[i]);
+    return out;
+  }
+
+  function angleLockedChaikin(pts, minAngleDeg) {
+    const n = pts.length;
+    if (n < 4) return pts;
+    const cosThresh = Math.cos((minAngleDeg * Math.PI) / 180);
+    const isCorner = new Uint8Array(n);
+
+    for (let i = 0; i < n; i++) {
+      const prev = pts[(i - 1 + n) % n];
+      const curr = pts[i];
+      const next = pts[(i + 1) % n];
+      const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+      const v2x = next.x - curr.x, v2y = next.y - curr.y;
+      const l1 = Math.hypot(v1x, v1y);
+      const l2 = Math.hypot(v2x, v2y);
+      if (l1 > 1e-4 && l2 > 1e-4) {
+        const dot = (v1x * v2x + v1y * v2y) / (l1 * l2);
+        if (dot > cosThresh) isCorner[i] = 1;
+      }
+    }
+
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[i];
+      const p1 = pts[(i + 1) % n];
+      if (isCorner[i]) {
+        out.push({ x: p0.x, y: p0.y });
+        if (!isCorner[(i + 1) % n]) {
+          out.push({ x: 0.25 * p0.x + 0.75 * p1.x, y: 0.25 * p0.y + 0.75 * p1.y });
+        }
+      } else if (isCorner[(i + 1) % n]) {
+        out.push({ x: 0.75 * p0.x + 0.25 * p1.x, y: 0.75 * p0.y + 0.25 * p1.y });
+      } else {
+        out.push({ x: 0.75 * p0.x + 0.25 * p1.x, y: 0.75 * p0.y + 0.25 * p1.y });
+        out.push({ x: 0.25 * p0.x + 0.75 * p1.x, y: 0.25 * p0.y + 0.75 * p1.y });
+      }
+    }
+    return out;
+  }
+
+  function calcPerim(pts) {
+    let p = 0;
+    for (let i = 0, n = pts.length; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      p += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    return p;
+  }
+
+  function calcSignedArea(pts) {
+    let a = 0;
+    for (let i = 0, n = pts.length; i < n; i++) {
+      const p0 = pts[i], p1 = pts[(i + 1) % n];
+      a += p0.x * p1.y - p1.x * p0.y;
+    }
+    return a * 0.5;
+  }
+
+  function calcBBox(pts) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    return { minX, minY, maxX, maxY };
+  }
+
+  function pointInPolygon(pt, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+      if (((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-9) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  // ==================== TAB 5: AUTOCAD R12 (AC1009) DXF / SVG / PNG EXPORT ====================
+  dom.ratioLockBtn.addEventListener('click', () => {
+    state.ratioLocked = !state.ratioLocked;
+    dom.ratioLockBtn.classList.toggle('ready', state.ratioLocked);
+    dom.ratioLockBtn.textContent = state.ratioLocked ? '🔗 अनुपात लॉक' : '🔓 फ्री अनुपात';
+  });
+
+  dom.mmWidthInput.addEventListener('input', () => {
+    const v = parseFloat(dom.mmWidthInput.value);
+    if (isNaN(v) || v <= 0) return;
+    state.mmW = v;
+    if (state.ratioLocked && state.workW > 0) {
+      state.mmH = Number((v * (state.workH / state.workW)).toFixed(2));
+      dom.mmHeightInput.value = state.mmH;
+    }
+  });
+
+  dom.mmHeightInput.addEventListener('input', () => {
+    const v = parseFloat(dom.mmHeightInput.value);
+    if (isNaN(v) || v <= 0) return;
+    state.mmH = v;
+    if (state.ratioLocked && state.workH > 0) {
+      state.mmW = Number((v * (state.workW / state.workH)).toFixed(2));
+      dom.mmWidthInput.value = state.mmW;
+    }
+  });
+
+  dom.mirrorExportCheck.addEventListener('change', (e) => {
+    state.mirrorExport = e.target.checked;
+  });
+
+  function buildR12Dxf(contours, pxW, pxH, mmW, mmH, flipX) {
+    const sx = mmW / pxW;
+    const sy = mmH / pxH;
+    const out = [
+      '0', 'SECTION', '2', 'HEADER',
+      '9', '$ACADVER', '1', 'AC1009',
+      '9', '$INSUNITS', '70', '4',
+      '9', '$EXTMIN', '10', '0.0000', '20', '0.0000', '30', '0.0000',
+      '9', '$EXTMAX', '10', mmW.toFixed(4), '20', mmH.toFixed(4), '30', '0.0000',
+      '0', 'ENDSEC',
+      '0', 'SECTION', '2', 'TABLES',
+      '0', 'TABLE', '2', 'LTYPE', '70', '1',
+      '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0.0',
+      '0', 'ENDTAB',
+      '0', 'TABLE', '2', 'LAYER', '70', '3',
+      '0', 'LAYER', '2', '0', '70', '0', '62', '7', '6', 'CONTINUOUS',
+      '0', 'LAYER', '2', 'CUT', '70', '0', '62', '1', '6', 'CONTINUOUS',
+      '0', 'LAYER', '2', 'ENGRAVE', '70', '0', '62', '5', '6', 'CONTINUOUS',
+      '0', 'ENDTAB',
+      '0', 'ENDSEC',
+      '0', 'SECTION', '2', 'ENTITIES'
+    ];
+
+    for (let i = 0; i < contours.length; i++) {
+      const c = contours[i];
+      const poly = c.points;
+      if (poly.length < 3) continue;
+      const layer = c.role === 'CUT' ? 'CUT' : 'ENGRAVE';
+      const color = c.role === 'CUT' ? '1' : '5';
+
+      out.push(
+        '0', 'POLYLINE',
+        '8', layer,
+        '62', color,
+        '66', '1',
+        '70', '1',
+        '10', '0.0',
+        '20', '0.0',
+        '30', '0.0'
+      );
+
+      for (let j = 0; j < poly.length; j++) {
+        const rx = flipX ? (pxW - poly[j].x) : poly[j].x;
+        const xm = (rx * sx).toFixed(4);
+        const ym = ((pxH - poly[j].y) * sy).toFixed(4);
+        out.push('0', 'VERTEX', '8', layer, '10', xm, '20', ym, '30', '0.0000');
+      }
+
+      out.push('0', 'SEQEND', '8', layer);
+    }
+
+    out.push('0', 'ENDSEC', '0', 'EOF');
+    return out.join('\r\n') + '\r\n';
+  }
+
+  function buildFlatSvg(contours, pxW, pxH, mmW, mmH, flipX) {
+    const cutPaths = [];
+    const engPaths = [];
+    const sw = Math.max(1.1, pxW / 720).toFixed(2);
+
+    for (let i = 0; i < contours.length; i++) {
+      const c = contours[i];
+      const poly = c.points;
+      if (poly.length < 3) continue;
+      const x0 = flipX ? (pxW - poly[0].x) : poly[0].x;
+      let d = `M ${x0.toFixed(2)} ${poly[0].y.toFixed(2)}`;
+      for (let j = 1; j < poly.length; j++) {
+        const xj = flipX ? (pxW - poly[j].x) : poly[j].x;
+        d += ` L ${xj.toFixed(2)} ${poly[j].y.toFixed(2)}`;
+      }
+      d += ' Z';
+      if (c.role === 'CUT') cutPaths.push(`    <path d="${d}" />`);
+      else engPaths.push(`    <path d="${d}" />`);
+    }
+
+    return [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${mmW}mm" height="${mmH}mm" viewBox="0 0 ${pxW} ${pxH}">`,
+      `  <g id="CUT" fill="none" stroke="#ff4757" stroke-width="${sw}" stroke-linejoin="round">`,
+      ...cutPaths,
+      '  </g>',
+      `  <g id="ENGRAVE" fill="none" stroke="#38bdf8" stroke-width="${sw}" stroke-linejoin="round">`,
+      ...engPaths,
+      '  </g>',
+      '</svg>'
+    ].join('\n');
+  }
+
+  function makeExportFileName(ext) {
+    const cleanBase = (state.fileName || 'design').replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_');
+    return `MB_Laser_Creation_${cleanBase}_${state.mmW}x${state.mmH}mm.${ext}`;
+  }
+
+  dom.directWhatsappExportBtn.addEventListener('click', async () => {
+    if (!state.contours.length) return;
+    const outName = makeExportFileName('dxf');
+    const dxfStr = buildR12Dxf(state.contours, state.workW, state.workH, state.mmW, state.mmH, state.mirrorExport);
+    const blob = new Blob([dxfStr], { type: 'application/dxf' });
+    const fileObj = new File([blob], outName, { type: 'application/dxf' });
+    const summaryText = `✨ *MB LASER CREATION*\n📐 ${outName}\n📏 Size: ${state.mmW}×${state.mmH} mm (CUT: ${state.cutCount}, ENGRAVE: ${state.engCount})`;
+    await shareFileOrWhatsApp(fileObj, outName, summaryText, dxfStr);
+  });
+
+  dom.dlDxfBtn.addEventListener('click', async () => {
+    if (!state.contours.length) return;
+    const outName = makeExportFileName('dxf');
+    const dxfStr = buildR12Dxf(state.contours, state.workW, state.workH, state.mmW, state.mmH, state.mirrorExport);
+    const dataUri = `data:application/octet-stream;base64,${encodeUtf8ToBase64(dxfStr)}`;
+    const blob = new Blob([dxfStr], { type: 'application/dxf' });
+    triggerWebViewDownload(dataUri, blob, outName);
+    await recordExportedFile(outName, 'DXF', `${state.mmW}×${state.mmH} mm`, dxfStr.length, dxfStr, '');
+    toast(`DXF सेव हो गया: ${outName} ✅`);
+  });
+
+  dom.dlSvgBtn.addEventListener('click', async () => {
+    if (!state.contours.length) return;
+    const outName = makeExportFileName('svg');
+    const svgStr = buildFlatSvg(state.contours, state.workW, state.workH, state.mmW, state.mmH, state.mirrorExport);
+    const dataUri = `data:application/octet-stream;base64,${encodeUtf8ToBase64(svgStr)}`;
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    triggerWebViewDownload(dataUri, blob, outName);
+    await recordExportedFile(outName, 'SVG', `${state.mmW}×${state.mmH} mm`, svgStr.length, svgStr, '');
+    toast(`SVG सेव हो गया: ${outName} ✅`);
+  });
+
+  dom.dlPngBtn.addEventListener('click', async () => {
+    if (!state.contours.length) return;
+    const LONG = 2400;
+    const sc = LONG / Math.max(state.workW, state.workH);
+    const ow = Math.round(state.workW * sc);
+    const oh = Math.round(state.workH * sc);
+    const c = document.createElement('canvas');
+    c.width = ow;
+    c.height = oh;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, ow, oh);
+    ctx.save();
+    if (state.mirrorExport) {
+      ctx.translate(ow, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.scale(sc, sc);
+    const sw = Math.max(1.25, state.workW / 720);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = sw;
+    ctx.beginPath();
+    for (let i = 0; i < state.contours.length; i++) {
+      if (state.contours[i].role !== 'ENGRAVE') continue;
+      const p = state.contours[i].points;
+      ctx.moveTo(p[0].x, p[0].y);
+      for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+      ctx.closePath();
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = '#ff4757';
+    ctx.lineWidth = sw * 1.6;
+    ctx.beginPath();
+    for (let i = 0; i < state.contours.length; i++) {
+      if (state.contours[i].role !== 'CUT') continue;
+      const p = state.contours[i].points;
+      ctx.moveTo(p[0].x, p[0].y);
+      for (let j = 1; j < p.length; j++) ctx.lineTo(p[j].x, p[j].y);
+      ctx.closePath();
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    const pngDataUrl = c.toDataURL('image/png');
+    const octetUri = pngDataUrl.replace(/^data:image\/png;base64,/, 'data:application/octet-stream;base64,');
+    const outName = makeExportFileName('png');
+    c.toBlob((blob) => triggerWebViewDownload(octetUri, blob, outName), 'image/png');
+    await recordExportedFile(outName, 'PNG', `${ow}×${oh} px`, Math.round(pngDataUrl.length * 0.75), '', pngDataUrl);
+    toast(`Ultra-HD PNG सेव हो गया: ${outName} ✅`);
+  });
+
+  // ==================== CENTRALIZED AI ADAPTER (TAB 5 ONLY) ====================
+  function loadAiConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_AI);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.provider) state.ai = { ...state.ai, ...parsed };
+      }
+    } catch (e) { /* ignore */ }
+    syncAiConfigUi();
+  }
+
+  function syncAiConfigUi() {
+    dom.aiProviderSelect.value = state.ai.provider;
+    dom.aiEndpointInput.value = state.ai.endpoint;
+    dom.aiKeyInput.value = state.ai.apiKey;
+    dom.customEndpointGroup.classList.toggle('hidden', state.ai.provider !== 'custom');
+
+    const ready = Boolean(state.ai.apiKey && state.ai.apiKey.trim().length > 4);
+    dom.aiStatusChip.textContent = ready ? 'AI: तैयार ✓' : 'API सेट नहीं';
+    dom.aiStatusChip.classList.toggle('ready', ready);
+  }
+
+  dom.aiProviderSelect.addEventListener('change', () => {
+    dom.customEndpointGroup.classList.toggle('hidden', dom.aiProviderSelect.value !== 'custom');
+  });
+
+  dom.toggleKeyVisBtn.addEventListener('click', () => {
+    dom.aiKeyInput.type = dom.aiKeyInput.type === 'password' ? 'text' : 'password';
+  });
+
+  dom.saveAiCfgBtn.addEventListener('click', () => {
+    state.ai = {
+      provider: dom.aiProviderSelect.value,
+      endpoint: dom.aiEndpointInput.value.trim(),
+      apiKey: dom.aiKeyInput.value.trim()
+    };
+    try {
+      localStorage.setItem(STORAGE_AI, JSON.stringify(state.ai));
+    } catch (e) { /* ignore */ }
+    syncAiConfigUi();
+    toast('AI सेटिंग्स सेव हो गईं ✅');
+  });
+
+  dom.clearAiCfgBtn.addEventListener('click', () => {
+    state.ai = { provider: 'gemini', endpoint: '', apiKey: '' };
+    try {
+      localStorage.removeItem(STORAGE_AI);
+    } catch (e) { /* ignore */ }
+    syncAiConfigUi();
+    toast('AI सेटिंग्स क्लियर हो गईं');
+  });
+
+  async function callVisionReader(dataUrl, prompt) {
+    const cfg = state.ai;
+    const b64 = dataUrl.split(',')[1];
+    const mime = dataUrl.substring(dataUrl.indexOf(':') + 1, dataUrl.indexOf(';')) || 'image/png';
+
+    if (cfg.provider === 'gemini') {
+      const url = `${PROVIDER_DEFAULTS.gemini.visionUrl}?key=${encodeURIComponent(cfg.apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: mime, data: b64 } }
+            ]
+          }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const text = parts.map((p) => p.text || '').join('\n').trim();
+      if (!text) throw new Error('Gemini से रिपोर्ट नहीं मिली');
+      return text;
+    }
+
+    const endpoint = cfg.provider === 'custom'
+      ? cfg.endpoint
+      : (PROVIDER_DEFAULTS[cfg.provider]?.visionUrl || PROVIDER_DEFAULTS.openai.visionUrl);
+    if (!endpoint) throw new Error('Custom Endpoint URL दर्ज करें');
+
+    const model = cfg.provider === 'together'
+      ? 'meta-llama/Llama-Vision-Free'
+      : (cfg.provider === 'custom' ? 'gpt-4o' : 'gpt-4o-mini');
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${cfg.apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'text', text: prompt },
+            { type: 'image_url', image_url: { url: dataUrl } }
+          ]
+        }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+    const out = data.choices?.[0]?.message?.content;
+    if (!out) throw new Error('AI से जवाब नहीं मिला');
+    return out;
+  }
+
+  async function callImageAdapter(refDataUrl, prompt) {
+    const cfg = state.ai;
+    const b64 = refDataUrl.split(',')[1];
+    const mime = refDataUrl.substring(refDataUrl.indexOf(':') + 1, refDataUrl.indexOf(';')) || 'image/png';
+
+    if (cfg.provider === 'gemini') {
+      const endpoints = [
+        PROVIDER_DEFAULTS.gemini.imageUrl,
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent'
+      ];
+      let lastErr = null;
+      for (const ep of endpoints) {
+        const res = await fetch(`${ep}?key=${encodeURIComponent(cfg.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mime, data: b64 } }
+              ]
+            }],
+            generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          lastErr = new Error(data.error?.message || `HTTP ${res.status}`);
+          continue;
+        }
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find((p) => p.inlineData || p.inline_data);
+        const inline = imgPart?.inlineData || imgPart?.inline_data;
+        if (inline?.data) {
+          return `data:${inline.mimeType || inline.mime_type || 'image/png'};base64,${inline.data}`;
+        }
+        lastErr = new Error('Gemini से इमेज आउटपुट नहीं मिला');
+      }
+      throw lastErr || new Error('Gemini विफल');
+    }
+
+    const endpoint = cfg.provider === 'custom'
+      ? cfg.endpoint
+      : (PROVIDER_DEFAULTS[cfg.provider]?.imageUrl || PROVIDER_DEFAULTS.openai.imageUrl);
+    if (!endpoint) throw new Error('Custom Endpoint URL दर्ज करें');
+
+    const model = PROVIDER_DEFAULTS[cfg.provider]?.model || 'gpt-image-1';
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${cfg.apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        prompt,
+        image: refDataUrl,
+        image_url: refDataUrl,
+        response_format: 'b64_json'
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+    const first = data.data?.[0];
+    if (first?.b64_json) return `data:image/png;base64,${first.b64_json}`;
+    if (first?.url) return first.url;
+    throw new Error('AI API से इमेज नहीं मिली');
+  }
+
+  // ==================== BOOTSTRAP ====================
+  window.addEventListener('resize', resizeStage);
+  resizeStage();
+  updateStageTags();
+  syncAllSlidersVisual();
+  loadAiConfig();
+  loadUserReferencesFromDB();
+  loadSavedFilesFromDB();
+  requestAnimationFrame(renderFrameLoop);
+
+  // Initial Shri Brahma Yantra Demo
+  setSourceCanvas(createSampleYantraCanvas(), true);
+})();
+</script>
+</body>
+</html>
